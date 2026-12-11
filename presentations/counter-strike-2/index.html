@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Formation d’initiation à Counter-Strike 2 en 45 minutes : règles, équipement, Dust II, communication, défense et attaque collectives.">
+  <title>Counter-Strike 2 — De débutant à coéquipier</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="plan.js" defer></script>
+  <script src="tactical-map.js" defer></script>
+  <script src="quiz.js" defer></script>
+  <script src="activities.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bomb" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 11h4M7 15h2M14 11h3v4h-3zM9 7V4h6v3"/></symbol>
+  <symbol id="i-clock2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M5 11a7 7 0 1 1 14 0v4h-3v4H8v-4H5z"/><circle cx="9.5" cy="11.5" r="1.6"/><circle cx="14.5" cy="11.5" r="1.6"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6zM12 6l6 6"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-angle" viewBox="0 0 24 24"><path d="M4 20 20 4M4 20h16"/><path d="M10 20a6 6 0 0 0-2-4"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M9 21l3-6-3-3 3-5 4 3h3M6 11l3-4M12 15l4 2v4"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="13" rx="2"/><path d="M9 8 15 3M9 13h6M9 17h6"/></symbol>
+</defs></svg>
+
+<main id="stage"
+      data-school="ENSAR"
+      data-course="Ingénierie de formation"
+      data-students="A. ZIREG · E. SIEGLER · M. BODIN"
+      data-teacher="A. TEDESCO"
+      data-deck-title="Counter-Strike 2"
+      aria-label="Formation d’initiation à Counter-Strike 2" aria-roledescription="diaporama">
+  <header class="topbar">
+    <a class="brand" href="#1" aria-label="Retour à la première slide"><span class="brand-mark">CS2</span><span class="brand-text">BRIEFING<small>De débutant à coéquipier</small></span></a>
+    <nav class="chapters" aria-label="Chapitres"><button type="button" data-go="3" data-num="01">Découvrir</button><button type="button" data-go="12" data-num="02">S’équiper</button><button type="button" data-go="22" data-num="03">Jouer ensemble</button><button type="button" data-go="35" data-num="04">Valider</button></nav>
+    <div class="top-right"><button id="timer-button" type="button" class="icon-button" title="Chronomètre (T)" aria-label="Afficher le chronomètre" aria-pressed="false" aria-controls="timer-panel"><svg><use href="#i-clock"/></svg></button><span class="edition">ENSAR · A3</span></div>
+  </header>
+
+  <div id="slides">
+
+    <!-- 01 · Page de garde -->
+    <section class="slide photo-slide cover is-active" data-title="Counter-Strike 2" data-chapter="Introduction">
+      <img class="backdrop" src="assets/img/backgrounds/firefight-smoke.webp" alt="Capture de Counter-Strike 2 : échange de tirs dans une ruelle envahie de fumée" fetchpriority="high">
+      <div class="shade"></div>
+      <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="content">
+        <p class="eyebrow reveal">ENSAR · A3 · INGÉNIERIE DE FORMATION</p>
+        <h1 class="reveal">COUNTER-STRIKE <em>2</em></h1>
+        <p class="cover-sub reveal">De débutant à coéquipier.</p>
+        <p class="cover-tag reveal"><span>Comprendre.</span><span>Décider.</span><span>Coopérer.</span></p>
+        <dl class="identity reveal">
+          <div><dt>Formateurs</dt><dd>Armand ZIREG · Ethan SIEGLER · Maël BODIN</dd></div>
+          <div><dt>Enseignant</dt><dd>Adrien TEDESCO</dd></div>
+          <div><dt>Année</dt><dd>2026-2027</dd></div>
+        </dl>
+        <button type="button" class="start reveal" data-next>Commencer le briefing <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="cover-meta reveal" aria-hidden="true"><span>FORMATION</span><b>45</b><span>MINUTES</span></div>
+    </section>
+
+    <!-- 02 · Sommaire -->
+    <section class="slide dark summary" data-title="Sommaire" data-chapter="Introduction">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="content">
+        <p class="eyebrow reveal">SOMMAIRE · ORDRE DE MISSION</p>
+        <h2 class="reveal">QUATRE PHASES.<br><em>UNE MISSION.</em></h2>
+        <p class="lead reveal">Jouer votre première partie compétitive, en équipe.</p>
+        <p class="mission-code reveal"><span>DURÉE</span><b>45 min</b><span>FORMATEURS</span><b>3</b><span>CARTE</span><b>Dust II</b></p>
+      </div>
+      <ol class="summary-list reveal">
+        <li><button type="button" data-go="3"><span class="num">01</span><b>Découvrir</b><small>Comprendre le fonctionnement du jeu.</small><i>12 min</i></button></li>
+        <li><button type="button" data-go="12"><span class="num">02</span><b>S’équiper</b><small>Choisir ses armes et ses ressources.</small><i>10 min</i></button></li>
+        <li><button type="button" data-go="22"><span class="num">03</span><b>Jouer ensemble</b><small>Apprendre à défendre et à attaquer.</small><i>16 min</i></button></li>
+        <li><button type="button" data-go="35"><span class="num">04</span><b>Valider</b><small>Vérifier et consolider ses acquis.</small><i>7 min</i></button></li>
+      </ol>
+    </section>
+
+    <!-- 03 · Ouverture 01 -->
+    <section class="slide photo-slide part" data-title="01 · Découvrir" data-chapter="Découvrir">
+      <img class="backdrop" src="assets/img/backgrounds/rifle-smoke.webp" alt="">
+      <div class="shade"></div>
+      <div class="content">
+        <span class="part-number reveal">01</span>
+        <h2 class="reveal">DÉCOUVRIR</h2>
+        <p class="lead reveal">Comprendre le fonctionnement du jeu.</p>
+        <ol class="part-seq reveal"><li>Le jeu</li><li>Quiz diagnostique</li><li>Principes de base</li></ol>
+      </div>
+    </section>
+
+    <!-- 04 · Qu’est-ce que CS2 -->
+    <section class="slide dark game-slide" data-title="Qu’est-ce que Counter-Strike 2 ?" data-chapter="Découvrir">
+      <figure class="game-shot reveal"><img src="assets/img/backgrounds/ak-firing.webp" alt="Vue à la première personne : un joueur tire à l’AK-47 depuis un couloir"><figcaption>CAPTURE DU JEU · VUE À LA PREMIÈRE PERSONNE</figcaption></figure>
+      <div class="content">
+        <p class="eyebrow reveal">LE JEU EN QUATRE REPÈRES</p>
+        <h2 class="reveal">PLUS QU’UN<br><em>JEU DE TIR.</em></h2>
+        <dl class="spec reveal">
+          <div><dt>FPS</dt><dd>Jeu de tir à la première personne</dd></div>
+          <div><dt>Valve</dt><dd>Développeur et éditeur</dd></div>
+          <div><dt>2023</dt><dd>Sortie, successeur de CS:GO</dd></div>
+          <div><dt>5 c. 5</dt><dd>Deux équipes s’affrontent</dd></div>
+        </dl>
+        <blockquote class="quote reveal">« Counter-Strike ne se résume pas à savoir tirer. »</blockquote>
+      </div>
+    </section>
+
+    <!-- 05 · Première mission -->
+    <section class="slide dark mission-slide" data-title="Votre première mission" data-chapter="Découvrir">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="content">
+        <p class="eyebrow reveal">MISE EN SITUATION</p>
+        <h2 class="reveal">VOTRE PREMIÈRE<br><em>MISSION.</em></h2>
+        <p class="lead reveal">Vous venez de rejoindre votre première équipe.</p>
+      </div>
+      <ol class="mission-list reveal">
+        <li><span>01</span><b>Comprendre les règles</b><small>Qui gagne, et comment</small></li>
+        <li><span>02</span><b>Choisir son équipement</b><small>Armes, argent, grenades</small></li>
+        <li><span>03</span><b>Lire une carte</b><small>Dust II, sites et chemins</small></li>
+        <li><span>04</span><b>Jouer collectivement</b><small>Informer, défendre, attaquer</small></li>
+      </ol>
+      <p class="safe-note reveal"><svg><use href="#i-check"/></svg>Ne pas connaître les réponses est normal. On est là pour ça.</p>
+    </section>
+
+    <!-- 06 · Sondage de niveau -->
+    <section class="slide dark poll-slide" data-title="Quel est votre niveau ?" data-chapter="Découvrir" data-kind="Sondage">
+      <div class="content">
+        <p class="eyebrow reveal">SONDAGE · MAIN LEVÉE</p>
+        <h2 class="reveal">QUEL EST<br><em>VOTRE NIVEAU&nbsp;?</em></h2>
+        <p class="lead reveal">Levez la main. Aucune réponse n’est mauvaise.</p>
+        <p class="footnote reveal">Comptage anonyme, sans classement. <span data-storage-note></span></p>
+      </div>
+      <div class="poll reveal" data-poll data-no-swipe>
+        <div class="poll-option" data-option="never"><b>Je n’ai jamais joué</b><span class="poll-bar"><i></i></span><span class="poll-pct"></span><span class="stepper"><button type="button" data-step="-1" aria-label="Retirer une réponse : jamais joué">−</button><output>0</output><button type="button" data-step="1" aria-label="Ajouter une réponse : jamais joué">+</button></span></div>
+        <div class="poll-option" data-option="few"><b>J’ai joué quelques parties</b><span class="poll-bar"><i></i></span><span class="poll-pct"></span><span class="stepper"><button type="button" data-step="-1" aria-label="Retirer une réponse : quelques parties">−</button><output>0</output><button type="button" data-step="1" aria-label="Ajouter une réponse : quelques parties">+</button></span></div>
+        <div class="poll-option" data-option="sometimes"><b>Je joue occasionnellement</b><span class="poll-bar"><i></i></span><span class="poll-pct"></span><span class="stepper"><button type="button" data-step="-1" aria-label="Retirer une réponse : occasionnellement">−</button><output>0</output><button type="button" data-step="1" aria-label="Ajouter une réponse : occasionnellement">+</button></span></div>
+        <div class="poll-option" data-option="often"><b>Je joue régulièrement</b><span class="poll-bar"><i></i></span><span class="poll-pct"></span><span class="stepper"><button type="button" data-step="-1" aria-label="Retirer une réponse : régulièrement">−</button><output>0</output><button type="button" data-step="1" aria-label="Ajouter une réponse : régulièrement">+</button></span></div>
+        <div class="poll-foot"><span data-poll-total></span><span class="poll-hint" data-poll-hint aria-live="polite"></span><button type="button" class="ghost-button" data-poll-reset>Remettre à zéro</button></div>
+      </div>
+    </section>
+
+    <!-- 07 · Quiz diagnostique -->
+    <section class="slide dark quiz-slide" data-title="Quiz diagnostique" data-chapter="Découvrir" data-kind="Quiz">
+      <div class="content">
+        <p class="eyebrow reveal">QUIZ DIAGNOSTIQUE · 5 QUESTIONS</p>
+        <h2 class="reveal">CE QUE<br>VOUS SAVEZ<br><em>DÉJÀ.</em></h2>
+        <p class="lead reveal">Répondez à main levée. Se tromper ici aide à apprendre.</p>
+        <p class="footnote reveal">Les mêmes notions reviennent dans le quiz final.</p>
+      </div>
+      <div class="quiz-panel reveal" data-quiz="diagnostic"></div>
+    </section>
+
+    <!-- 08 · Deux équipes -->
+    <section class="slide dark teams-slide" data-title="Deux équipes, deux objectifs" data-chapter="Découvrir">
+      <div class="team ct">
+        <img src="assets/img/backgrounds/squad-ct.webp" alt="Cinq Counter-Terrorists en tenue d’intervention">
+        <div class="team-copy reveal">
+          <span class="team-tag">CT · COUNTER-TERRORISTS</span>
+          <h3>Défendre</h3>
+          <ul><li>Empêcher la pose de la bombe</li><li>Défendre les sites</li><li>Désamorcer la bombe</li></ul>
+        </div>
+      </div>
+      <div class="team t">
+        <img src="assets/img/backgrounds/squad-t.webp" alt="Cinq Terrorists armés côte à côte">
+        <div class="team-copy reveal">
+          <span class="team-tag">T · TERRORISTS</span>
+          <h3>Attaquer</h3>
+          <ul><li>Attaquer un site</li><li>Poser la bombe</li><li>La protéger jusqu’à l’explosion</li></ul>
+        </div>
+      </div>
+      <div class="teams-title reveal"><p class="eyebrow">MODE COMPÉTITIF · DÉSAMORÇAGE</p><h2>DEUX ÉQUIPES.<br><em>DEUX OBJECTIFS.</em></h2></div>
+      <span class="versus" aria-hidden="true">VS</span>
+    </section>
+
+    <!-- 09 · Gagner un round -->
+    <section class="slide dark win-slide" data-title="Comment gagner un round ?" data-chapter="Découvrir">
+      <div class="content wide">
+        <p class="eyebrow reveal">CONDITIONS DE VICTOIRE</p>
+        <h2 class="reveal">COMMENT GAGNER <em>UN ROUND&nbsp;?</em></h2>
+      </div>
+      <div class="win-grid reveal">
+        <div class="win-col t">
+          <h3>Les T gagnent si…</h3>
+          <div class="cond"><svg><use href="#i-skull"/></svg><b>Tous les CT sont éliminés</b></div>
+          <div class="cond"><svg><use href="#i-bomb"/></svg><b>La bombe explose</b></div>
+        </div>
+        <div class="win-col ct">
+          <h3>Les CT gagnent si…</h3>
+          <div class="cond"><svg><use href="#i-skull"/></svg><b>Tous les T sont éliminés <em>avant la pose</em></b></div>
+          <div class="cond"><svg><use href="#i-clock2"/></svg><b>Le temps expire <em>avant la pose</em></b></div>
+          <div class="cond"><svg><use href="#i-tool"/></svg><b>La bombe est désamorcée à temps</b></div>
+        </div>
+      </div>
+      <div class="special-case reveal">
+        <p class="special-label">CAS PARTICULIER</p>
+        <div class="quiz-inline" data-quiz="wincase"></div>
+      </div>
+    </section>
+
+    <!-- 10 · Rythme d’une partie -->
+    <section class="slide dark rhythm-slide" data-title="Le rythme d’une partie" data-chapter="Découvrir">
+      <div class="content wide">
+        <p class="eyebrow reveal">UN ROUND, CINQ TEMPS</p>
+        <h2 class="reveal">LE RYTHME <em>D’UNE PARTIE.</em></h2>
+      </div>
+      <ol class="timeline reveal">
+        <li><span>01</span><b>Acheter</b><small>Début de round</small></li>
+        <li><span>02</span><b>Se déployer</b><small>Rejoindre sa zone</small></li>
+        <li><span>03</span><b>Observer</b><small>Prendre l’information</small></li>
+        <li><span>04</span><b>Agir ensemble</b><small>Attaquer ou défendre</small></li>
+        <li><span>05</span><b>Résoudre</b><small>Victoire, défaite, argent</small></li>
+      </ol>
+      <div class="rhythm-stats reveal">
+        <div><strong>5<small>c.</small>5</strong><span>joueurs par round</span></div>
+        <div><strong>12</strong><span>rounds, puis on change de camp</span></div>
+        <div class="accent"><strong data-count="13">13</strong><span>rounds gagnés pour remporter le match</span></div>
+      </div>
+      <p class="footnote reveal">Temps réglementaire en 24 rounds au plus. Égalité et prolongations varient selon le mode.</p>
+    </section>
+
+    <!-- 11 · Premiers réflexes -->
+    <section class="slide dark reflex-slide" data-title="Les premiers réflexes" data-chapter="Découvrir">
+      <figure class="aim-figure reveal" data-aim="low">
+        <img src="assets/img/backgrounds/crosshair-scene.webp" alt="Capture du jeu : un adversaire avance dans une cour pavée, à distance moyenne">
+        <svg class="aim-overlay" viewBox="0 0 1600 900" aria-hidden="true">
+          <line class="head-line" x1="0" y1="432" x2="1600" y2="432"/>
+          <text class="head-text" x="24" y="416">HAUTEUR DE TÊTE</text>
+          <g class="crosshair low" transform="translate(760 760)"><path d="M-46 0h30M16 0h30M0-46v30M0 16v30"/><circle r="4"/></g>
+          <g class="crosshair head" transform="translate(898 432)"><path d="M-46 0h30M16 0h30M0-46v30M0 16v30"/><circle r="4"/></g>
+          <path class="aim-travel" d="M760 760 C 830 690 880 560 898 448"/>
+        </svg>
+        <figcaption class="aim-caption"><span class="low-cap">Viseur au sol : il faudra remonter avant de tirer.</span><span class="head-cap">Viseur déjà à hauteur de tête : prêt.</span></figcaption>
+      </figure>
+      <div class="content">
+        <p class="eyebrow reveal">MÉCANIQUES INDIVIDUELLES</p>
+        <h2 class="reveal">LES PREMIERS<br><em>RÉFLEXES.</em></h2>
+        <div class="toggle-pair reveal" data-aim-toggle role="group" aria-label="Placement du viseur">
+          <button type="button" data-value="low" aria-pressed="true">Viseur au sol</button><button type="button" data-value="head" aria-pressed="false">À hauteur de tête</button>
+        </div>
+        <ul class="reflexes reveal">
+          <li><svg><use href="#i-target"/></svg><b>Viseur à hauteur de tête</b></li>
+          <li><svg><use href="#i-run"/></svg><b>S’arrêter pour tirer</b><small>précision et déplacement</small></li>
+          <li><svg><use href="#i-angle"/></svg><b>Un angle à la fois</b></li>
+          <li><svg><use href="#i-ear"/></svg><b>Écouter, puis annoncer</b></li>
+        </ul>
+        <div class="ask reveal"><b>Question</b><span>Pourquoi tirer en courant avec un fusil est-il moins précis&nbsp;?</span>
+          <button type="button" class="ghost-button" data-reveal aria-controls="ans-run">Réponse</button>
+          <p id="ans-run" class="answer" hidden>Le jeu ajoute une forte imprécision au tir en mouvement. On s’arrête, on tire, on repart.</p></div>
+      </div>
+    </section>
+
+    <!-- 12 · Ouverture 02 -->
+    <section class="slide dark part loadout-part" data-title="02 · S’équiper" data-chapter="S’équiper">
+      <img class="backdrop blurred" src="assets/img/backgrounds/loadout.webp" alt="">
+      <div class="shade"></div>
+      <div class="content">
+        <span class="part-number reveal">02</span>
+        <h2 class="reveal">S’ÉQUIPER</h2>
+        <p class="lead reveal">Choisir ses armes et ses ressources.</p>
+        <ol class="part-seq reveal"><li>Armes et économie</li><li>Stuff</li><li>Décisions</li></ol>
+      </div>
+      <div class="rack reveal" aria-hidden="true">
+        <div class="slot"><img src="assets/img/weapons/ak47.webp" alt=""><span>PRINCIPALE</span></div>
+        <div class="slot"><img src="assets/img/weapons/usp-silencer.webp" alt=""><span>SECONDAIRE</span></div>
+        <div class="slot nades"><img src="assets/img/grenades/smokegrenade.webp" alt=""><img src="assets/img/grenades/flashbang.webp" alt=""><img src="assets/img/grenades/molotov.webp" alt=""><span>GRENADES</span></div>
+        <div class="slot"><img src="assets/img/equipment/kevlar-helmet.svg" alt="" class="icon"><span>PROTECTION</span></div>
+      </div>
+    </section>
+
+    <!-- 13 · Familles d’armes -->
+    <section class="slide dark families-slide" data-title="Les familles d’armes" data-chapter="S’équiper">
+      <div class="content wide">
+        <p class="eyebrow reveal">L’ARSENAL EN CINQ FAMILLES</p>
+        <h2 class="reveal">CHAQUE ARME <em>A SON TERRAIN.</em></h2>
+      </div>
+      <ol class="families reveal">
+        <li><img src="assets/img/weapons/glock.webp" alt="Glock-18"><b>Pistolets</b><span class="role">Le départ, l’appoint</span><span class="range" data-range="1">Courte</span><span class="cost">$<em>$$$</em></span><small>Glock-18 · <span data-price="glock"></span></small></li>
+        <li><img src="assets/img/weapons/mp9.webp" alt="MP9"><b>Pistolets-mitrailleurs</b><span class="role">Mobiles, au contact</span><span class="range" data-range="1">Courte</span><span class="cost">$$<em>$$</em></span><small>MP9 · <span data-price="mp9"></span></small></li>
+        <li class="key"><img src="assets/img/weapons/ak47.webp" alt="AK-47"><b>Fusils d’assaut</b><span class="role">Polyvalents</span><span class="range" data-range="2">Moyenne</span><span class="cost">$$$<em>$</em></span><small>AK-47 · <span data-price="ak47"></span></small></li>
+        <li><img src="assets/img/weapons/awp.webp" alt="AWP"><b>Fusils de précision</b><span class="role">Tenir une longue ligne</span><span class="range" data-range="3">Longue</span><span class="cost">$$$$</span><small>AWP · <span data-price="awp"></span></small></li>
+        <li><img src="assets/img/weapons/nova.webp" alt="Nova"><b>Armes lourdes</b><span class="role">Situationnelles</span><span class="range" data-range="1">Courte</span><span class="cost">$$<em>$$</em></span><small>Nova · <span data-price="nova"></span></small></li>
+      </ol>
+      <p class="footnote reveal">Pistolet-mitrailleur : arme automatique légère. Armes lourdes : fusils à pompe et mitrailleuses.</p>
+    </section>
+
+    <!-- 14 · Trois armes -->
+    <section class="slide dark three-guns" data-title="Trois armes incontournables" data-chapter="S’équiper">
+      <div class="content wide">
+        <p class="eyebrow reveal">LES TROIS QUE VOUS VERREZ PARTOUT</p>
+        <h2 class="reveal">TROIS ARMES <em>INCONTOURNABLES.</em></h2>
+      </div>
+      <div class="guns reveal">
+        <article class="gun t"><span class="side">T</span><img src="assets/img/weapons/ak47.webp" alt="AK-47"><h3>AK-47</h3><p class="price" data-price="ak47"></p><ul><li>Fusil d’assaut des T</li><li>Très puissant</li><li>Recul à maîtriser</li></ul></article>
+        <article class="gun ct"><span class="side">CT</span><div class="pair"><img src="assets/img/weapons/m4a1.webp" alt="M4A4"><img src="assets/img/weapons/m4a1-silencer.webp" alt="M4A1-S"></div><h3>M4A4 / M4A1-S</h3><p class="price" data-price="m4a4"></p><ul><li>Fusils d’assaut des CT</li><li>Polyvalents</li><li>Recul à gérer</li></ul></article>
+        <article class="gun both"><span class="side">T · CT</span><img src="assets/img/weapons/awp.webp" alt="AWP"><h3>AWP</h3><p class="price" data-price="awp"></p><ul><li>Fusil de précision</li><li>Longues lignes</li><li>Gros investissement</li></ul></article>
+      </div>
+    </section>
+
+    <!-- 15 · Économie -->
+    <section class="slide dark economy-slide" data-title="L’économie fait partie de la stratégie" data-chapter="S’équiper">
+      <div class="content">
+        <p class="eyebrow reveal">L’ARGENT EST UNE RESSOURCE D’ÉQUIPE</p>
+        <h2 class="reveal">L’ÉCONOMIE<br><em>EST UNE STRATÉGIE.</em></h2>
+        <ul class="eco-points reveal">
+          <li>Chaque joueur a son budget.</li>
+          <li>Les achats se décident ensemble.</li>
+          <li>On peut acheter une arme pour un coéquipier.</li>
+        </ul>
+        <dl class="buy-types reveal">
+          <div><dt>Full buy</dt><dd>Achat complet : arme, protection, grenades.</dd></div>
+          <div><dt>Eco</dt><dd>On dépense peu pour mieux acheter plus tard.</dd></div>
+          <div><dt>Force buy</dt><dd>On achète quand même, sans budget complet.</dd></div>
+        </dl>
+      </div>
+      <svg class="cycle reveal" viewBox="0 0 640 640" role="img" aria-label="Cycle : résultat du round, revenus, achats, stratégie, nouveau round">
+        <circle class="cycle-ring" cx="320" cy="320" r="220"/>
+        <path class="cycle-arc" d="M320 100 A220 220 0 0 1 529 252"/><path class="cycle-arc" d="M529 252 A220 220 0 0 1 449 498"/><path class="cycle-arc" d="M449 498 A220 220 0 0 1 191 498"/><path class="cycle-arc" d="M191 498 A220 220 0 0 1 111 252"/><path class="cycle-arc" d="M111 252 A220 220 0 0 1 320 100"/>
+        <g class="cycle-node" transform="translate(320 100)"><circle r="54"/><text y="-4">RÉSULTAT</text><text y="20">DU ROUND</text></g>
+        <g class="cycle-node" transform="translate(529 252)"><circle r="54"/><text y="8">REVENUS</text></g>
+        <g class="cycle-node accent" transform="translate(449 498)"><circle r="54"/><text y="8">ACHATS</text></g>
+        <g class="cycle-node" transform="translate(191 498)"><circle r="54"/><text y="8">STRATÉGIE</text></g>
+        <g class="cycle-node" transform="translate(111 252)"><circle r="54"/><text y="-4">NOUVEAU</text><text y="20">ROUND</text></g>
+        <text class="cycle-center" x="320" y="312">$</text><text class="cycle-center-small" x="320" y="350">ÉCONOMIE</text>
+      </svg>
+    </section>
+
+    <!-- 16 · Simulateur -->
+    <section class="slide dark buy-slide" data-title="Activité · Vous avez 5 000 $" data-chapter="S’équiper" data-kind="Activité">
+      <div class="content">
+        <p class="eyebrow reveal">ACTIVITÉ · FACULTATIVE</p>
+        <h2 class="reveal">VOUS AVEZ<br><em>5 000 $.</em></h2>
+        <p class="lead reveal">Composez un achat cohérent.</p>
+        <p class="footnote reveal">Simulation inspirée de CS2, prix du jeu relevés le <span data-economy-date></span>. Maximum 4 grenades, dont 2 flashs.</p>
+      </div>
+      <div class="buy reveal" data-buy data-no-swipe>
+        <div class="buy-controls">
+          <div class="seg" role="group" aria-label="Camp"><button type="button" data-side="t">Terrorists</button><button type="button" data-side="ct">Counter-Terrorists</button></div>
+          <div class="seg budgets" role="group" aria-label="Budget" data-budgets></div>
+          <label class="budget-input">Autre&nbsp;: <input type="number" min="0" step="50" inputmode="numeric" data-budget-custom aria-label="Budget personnalisé en dollars"> $</label>
+        </div>
+        <div class="buy-main">
+          <div class="buy-block"><h3>Arme</h3><div class="buy-grid" data-weapons></div></div>
+          <div class="buy-block"><h3>Protection</h3><div class="buy-grid small" data-armor></div></div>
+          <div class="buy-block"><h3>Grenades</h3><div class="nade-list" data-nades-buy></div>
+            <div class="kit" data-kit hidden><button type="button" class="buy-card kit-card" aria-pressed="false"><img src="assets/img/equipment/defuser.svg" alt=""><b>Kit de désamorçage</b><span data-price="kit"></span></button></div>
+          </div>
+        </div>
+        <aside class="receipt" data-receipt aria-label="Récapitulatif de l’achat">
+          <div class="r-line"><span>Budget</span><b data-r="budget"></b></div>
+          <div class="r-line"><span>Total</span><b data-r="total"></b></div>
+          <div class="r-left"><span>Reste</span><b data-r="left"></b></div>
+          <ul data-r="items"></ul>
+          <p class="r-nades" data-r="nades"></p>
+          <button type="button" class="ghost-button" data-buy-reset>Tout retirer</button>
+        </aside>
+        <p class="buy-status" data-buy-status role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 17 · Acheter en équipe -->
+    <section class="slide dark teambuy-slide" data-title="Activité · Acheter en équipe" data-chapter="S’équiper" data-kind="Activité">
+      <div class="content">
+        <p class="eyebrow reveal">ACTIVITÉ · DÉCISION COLLECTIVE</p>
+        <h2 class="reveal">ACHETER<br><em>EN ÉQUIPE.</em></h2>
+      </div>
+      <div class="wallets reveal">
+        <div class="wallet"><span>J1</span><b>2 000 $</b></div>
+        <div class="wallet"><span>J2</span><b>1 800 $</b></div>
+        <div class="wallet"><span>J3</span><b>2 100 $</b></div>
+        <div class="wallet rich"><span>J4</span><b>5 000 $</b></div>
+        <div class="wallet"><span>J5</span><b>1 900 $</b></div>
+        <p class="wallet-ref">Un achat complet coûte environ <b data-fullbuy="t"></b> côté T, <b data-fullbuy="ct"></b> côté CT.</p>
+      </div>
+      <div class="quiz-panel compact reveal" data-quiz="teambuy"></div>
+    </section>
+
+    <!-- 18 · Le stuff -->
+    <section class="slide dark stuff-slide" data-title="Le stuff change vos possibilités" data-chapter="S’équiper">
+      <div class="content">
+        <p class="eyebrow reveal">STUFF · L’ÉQUIPEMENT UTILITAIRE</p>
+        <h2 class="reveal">LE STUFF CHANGE<br><em>VOS POSSIBILITÉS.</em></h2>
+        <blockquote class="big-quote reveal">« Une bonne grenade peut éviter un mauvais duel. »</blockquote>
+      </div>
+      <div class="stuff-grid reveal">
+        <div class="stuff"><img src="assets/img/equipment/kevlar.svg" alt="" class="icon"><b>Kevlar</b><small>Réduit les dégâts au corps</small><span data-price="kevlar"></span></div>
+        <div class="stuff"><img src="assets/img/equipment/kevlar-helmet.svg" alt="" class="icon"><b>Casque</b><small>Protège la tête, avec le kevlar</small><span data-price="helmet"></span></div>
+        <div class="stuff ct"><img src="assets/img/equipment/defuser.svg" alt="" class="icon"><b>Kit (CT)</b><small>Désamorce deux fois plus vite</small><span data-price="kit"></span></div>
+        <div class="stuff nades"><div class="nade-row-img"><img src="assets/img/grenades/smokegrenade.webp" alt=""><img src="assets/img/grenades/flashbang.webp" alt=""><img src="assets/img/grenades/hegrenade.webp" alt=""><img src="assets/img/grenades/molotov.webp" alt=""><img src="assets/img/grenades/decoy.webp" alt=""></div><b>Grenades</b><small>Cinq types, quatre par joueur au maximum</small></div>
+      </div>
+    </section>
+
+    <!-- 19 · Les cinq grenades -->
+    <section class="slide dark nades-slide" data-title="Les cinq types de grenades" data-chapter="S’équiper">
+      <div class="content">
+        <p class="eyebrow reveal">UNE GRENADE, UN EFFET</p>
+        <h2 class="reveal">LES CINQ<br><em>GRENADES.</em></h2>
+        <div class="nade-tabs reveal" role="tablist" aria-label="Grenades">
+          <button type="button" role="tab" id="tab-smoke" aria-controls="panel-smoke" aria-selected="true"><img src="assets/img/grenades/smokegrenade.webp" alt="">Smoke</button>
+          <button type="button" role="tab" id="tab-flash" aria-controls="panel-flash" aria-selected="false"><img src="assets/img/grenades/flashbang.webp" alt="">Flashbang</button>
+          <button type="button" role="tab" id="tab-he" aria-controls="panel-he" aria-selected="false"><img src="assets/img/grenades/hegrenade.webp" alt="">HE</button>
+          <button type="button" role="tab" id="tab-molotov" aria-controls="panel-molotov" aria-selected="false"><img src="assets/img/grenades/molotov.webp" alt="">Molotov</button>
+          <button type="button" role="tab" id="tab-decoy" aria-controls="panel-decoy" aria-selected="false"><img src="assets/img/grenades/decoy.webp" alt="">Decoy</button>
+        </div>
+      </div>
+      <div class="nade-panels reveal">
+        <section class="nade-panel" id="panel-smoke" role="tabpanel" aria-labelledby="tab-smoke">
+          <svg class="effect" viewBox="0 0 600 340" aria-hidden="true"><rect class="fx-ground" width="600" height="340" rx="10"/><line class="fx-sight" x1="520" y1="170" x2="80" y2="170"/><circle class="fx-smoke" cx="300" cy="170" r="92"/><circle class="fx-smoke b" cx="262" cy="140" r="56"/><circle class="fx-smoke b" cx="340" cy="205" r="60"/><circle class="fx-ct" cx="520" cy="170" r="20"/><circle class="fx-t" cx="80" cy="170" r="20"/><text class="fx-note" x="300" y="318">LA VUE EST COUPÉE, PAS LES BALLES</text></svg>
+          <div class="nade-copy"><h3>Smoke</h3><p><b>Effet</b> Masque la vision quelques secondes.</p><p><b>Usage</b> Traverser une zone surveillée.</p><span class="price" data-price="smoke"></span></div>
+        </section>
+        <section class="nade-panel" id="panel-flash" role="tabpanel" aria-labelledby="tab-flash" hidden>
+          <svg class="effect" viewBox="0 0 600 340" aria-hidden="true"><rect class="fx-ground" width="600" height="340" rx="10"/><circle class="fx-flash-glow" cx="400" cy="150" r="120"/><path class="fx-flash" d="M400 80l16 50 52-6-40 34 28 46-56-20-56 20 28-46-40-34 52 6z"/><circle class="fx-ct blind" cx="470" cy="220" r="20"/><text class="fx-tag" x="470" y="270">AVEUGLÉ</text><circle class="fx-t" cx="110" cy="220" r="20"/><path class="fx-move" d="M140 220h150"/><text class="fx-note" x="300" y="318">ATTENTION : ELLE AVEUGLE AUSSI VOS ALLIÉS</text></svg>
+          <div class="nade-copy"><h3>Flashbang</h3><p><b>Effet</b> Aveugle temporairement.</p><p><b>Usage</b> Prendre une zone, entrer sur un site.</p><span class="price" data-price="flash"></span></div>
+        </section>
+        <section class="nade-panel" id="panel-he" role="tabpanel" aria-labelledby="tab-he" hidden>
+          <svg class="effect" viewBox="0 0 600 340" aria-hidden="true"><rect class="fx-ground" width="600" height="340" rx="10"/><circle class="fx-he-zone" cx="320" cy="160" r="110"/><circle class="fx-he-core" cx="320" cy="160" r="34"/><circle class="fx-ct" cx="270" cy="130" r="20"/><circle class="fx-ct" cx="380" cy="190" r="20"/><text class="fx-tag" x="270" y="98">− PV</text><text class="fx-tag" x="380" y="240">− PV</text><text class="fx-note" x="300" y="318">DÉGÂTS AUTOUR DE L’EXPLOSION</text></svg>
+          <div class="nade-copy"><h3>HE</h3><p><b>Effet</b> Inflige des dégâts autour d’elle.</p><p><b>Usage</b> Affaiblir des adversaires groupés.</p><span class="price" data-price="he"></span></div>
+        </section>
+        <section class="nade-panel" id="panel-molotov" role="tabpanel" aria-labelledby="tab-molotov" hidden>
+          <svg class="effect" viewBox="0 0 600 340" aria-hidden="true"><rect class="fx-ground" width="600" height="340" rx="10"/><rect class="fx-crate" x="330" y="110" width="80" height="80" rx="4"/><ellipse class="fx-fire" cx="440" cy="150" rx="80" ry="70"/><circle class="fx-ct" cx="450" cy="150" r="20"/><path class="fx-move ct" d="M470 160c40 30 70 60 90 100"/><text class="fx-tag" x="520" y="300">DOIT BOUGER</text><text class="fx-note" x="250" y="318">UNE ZONE DE FEU QUI REPOUSSE</text></svg>
+          <div class="nade-copy"><h3>Molotov / incendiaire</h3><p><b>Effet</b> Crée une zone de feu.</p><p><b>Usage</b> Retarder, forcer un déplacement.</p><span class="price"><span data-price="molotov"></span> T · <span data-price="incendiary"></span> CT</span></div>
+        </section>
+        <section class="nade-panel" id="panel-decoy" role="tabpanel" aria-labelledby="tab-decoy" hidden>
+          <svg class="effect" viewBox="0 0 600 340" aria-hidden="true"><rect class="fx-ground" width="600" height="340" rx="10"/><circle class="fx-decoy" cx="170" cy="160" r="14"/><path class="fx-wave" d="M200 120a60 60 0 0 1 0 80M225 100a90 90 0 0 1 0 120M250 80a120 120 0 0 1 0 160"/><text class="fx-tag" x="300" y="80">« PAN PAN »</text><circle class="fx-ct" cx="470" cy="170" r="20"/><text class="fx-tag" x="470" y="125">?</text><text class="fx-note" x="300" y="318">IMITE DES TIRS POUR TROMPER</text></svg>
+          <div class="nade-copy"><h3>Decoy</h3><p><b>Effet</b> Simule des bruits de tirs.</p><p><b>Usage</b> Faire croire à une présence.</p><span class="price" data-price="decoy"></span></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 20 · Créer une ouverture -->
+    <section class="slide dark opening-slide" data-title="Créer une ouverture" data-chapter="S’équiper" data-kind="Démonstration">
+      <div class="demo" data-demo="opening" data-no-swipe>
+        <svg class="demo-svg" viewBox="0 0 960 600" role="img" aria-label="Schéma pédagogique vu de dessus : une rue surveillée par un défenseur, des attaquants qui veulent la traverser">
+          <rect class="d-floor" width="960" height="600"/>
+          <rect class="d-wall" x="0" y="0" width="200" height="220"/><rect class="d-wall" x="300" y="0" width="660" height="220"/>
+          <rect class="d-wall" x="0" y="360" width="140" height="240"/><rect class="d-wall" x="320" y="360" width="640" height="240"/>
+          <rect class="d-door" x="200" y="0" width="100" height="40"/><text class="d-label" x="250" y="76">OBJECTIF</text>
+          <text class="d-label muted" x="620" y="300">ZONE SURVEILLÉE</text>
+          <g class="d-sight"><polygon points="860,290 180,250 180,330"/><line x1="860" y1="290" x2="160" y2="290"/></g>
+          <g class="d-sight-cut"><polygon points="860,290 560,272 560,308"/></g>
+          <g class="d-smoke"><circle cx="470" cy="290" r="84"/><circle cx="430" cy="262" r="50"/><circle cx="510" cy="318" r="54"/><text x="470" y="298">SMOKE</text></g>
+          <path class="d-throw flash-throw" d="M260 470 Q 600 120 790 250"/>
+          <g class="d-flash"><circle class="glow" cx="790" cy="250" r="90"/><path d="M790 205l11 31 33-4-26 21 18 29-36-12-36 12 18-29-26-21 33 4z"/></g>
+          <g class="d-enemy"><circle cx="880" cy="290" r="24"/><text x="880" y="298">CT</text><text class="d-blind" x="880" y="346">AVEUGLÉ</text></g>
+          <g class="d-team"><g class="d-p p1"><circle r="22"/><text dy="8">1</text></g><g class="d-p p2"><circle r="22"/><text dy="8">2</text></g><g class="d-p p3"><circle r="22"/><text dy="8">3</text></g></g>
+          <path class="d-path" d="M230 500 V 60"/>
+        </svg>
+        <div class="demo-side">
+          <p class="eyebrow">DÉMONSTRATION · SCHÉMA PÉDAGOGIQUE</p>
+          <h2>CRÉER UNE<br><em>OUVERTURE.</em></h2>
+          <ol class="demo-steps" data-demo-steps>
+            <li data-caption="Trois attaquants veulent rejoindre l’objectif. La rue est surveillée.">Situation</li>
+            <li data-caption="Le défenseur voit toute la rue : traverser, c’est s’exposer.">Ligne de vision</li>
+            <li data-caption="La smoke coupe la vue. Elle n’arrête pas les balles tirées au hasard.">Smoke</li>
+            <li data-caption="La flash aveugle le défenseur. Lancée trop près, elle aveugle aussi l’équipe.">Flash</li>
+            <li data-caption="Les trois joueurs traversent ensemble, pendant que l’ouverture existe.">On avance ensemble</li>
+          </ol>
+          <p class="demo-caption" data-demo-caption aria-live="polite"></p>
+          <div class="demo-controls">
+            <button type="button" class="ghost-button" data-demo-action="prev">← Étape</button>
+            <button type="button" class="primary-button" data-demo-action="next">Étape suivante →</button>
+            <button type="button" class="ghost-button" data-demo-action="replay">Rejouer</button>
+          </div>
+          <ul class="demo-legend"><li class="lg-t">Attaquant</li><li class="lg-ct">Défenseur</li><li class="lg-sight">Ligne de vision</li><li class="lg-smoke">Smoke</li><li class="lg-flash">Flash</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21 · Quel stuff -->
+    <section class="slide dark quiz-slide stuff-quiz" data-title="Activité · Quel stuff utiliser ?" data-chapter="S’équiper" data-kind="Activité">
+      <div class="content">
+        <p class="eyebrow reveal">ACTIVITÉ · 4 SITUATIONS</p>
+        <h2 class="reveal">QUEL STUFF<br><em>UTILISER&nbsp;?</em></h2>
+        <ol class="think reveal"><li>Réfléchir</li><li>Justifier</li><li>Révéler</li></ol>
+        <p class="footnote reveal">Une autre réponse peut être juste si elle est argumentée.</p>
+      </div>
+      <div class="quiz-panel reveal" data-quiz="stuff"></div>
+    </section>
+
+    <!-- 22 · Ouverture 03 -->
+    <section class="slide photo-slide part map-part" data-title="03 · Jouer ensemble" data-chapter="Jouer ensemble">
+      <img class="backdrop" src="assets/img/maps/dust2-long-doors.webp" alt="">
+      <div class="shade"></div>
+      <img class="part-radar" src="assets/img/maps/dust2-radar.webp" alt="">
+      <div class="content">
+        <span class="part-number reveal">03</span>
+        <h2 class="reveal">JOUER ENSEMBLE</h2>
+        <p class="lead reveal">Apprendre à défendre et à attaquer.</p>
+        <ol class="part-seq reveal"><li>Cartes et communication</li><li>Défense</li><li>Attaque</li></ol>
+      </div>
+    </section>
+
+    <!-- 23 · Les cartes -->
+    <section class="slide dark maps-slide" data-title="Une carte change les décisions" data-chapter="Jouer ensemble">
+      <div class="content">
+        <p class="eyebrow reveal">QUELQUES CARTES CONNUES</p>
+        <h2 class="reveal">UNE CARTE<br><em>CHANGE LES DÉCISIONS.</em></h2>
+        <ul class="map-basics reveal"><li><b>Deux sites</b> A et B</li><li><b>Des chemins</b> d’accès</li><li><b>Des zones</b> à contrôler</li></ul>
+        <p class="footnote reveal">Sélection illustrative, pas la liste complète des cartes en compétition.</p>
+      </div>
+      <div class="map-mosaic reveal">
+        <figure class="main"><img src="assets/img/maps/dust2-ct-ramp.webp" alt="Dust II : rampe vers le site A"><figcaption><b>Dust II</b><span>Longues lignes de tir</span></figcaption></figure>
+        <figure><img src="assets/img/maps/mirage-a-site.webp" alt="Mirage : site A"><figcaption><b>Mirage</b><span>Un Mid très disputé</span></figcaption></figure>
+        <figure><img src="assets/img/maps/inferno-b-site.webp" alt="Inferno : site B et sa fontaine"><figcaption><b>Inferno</b><span>Couloirs étroits</span></figcaption></figure>
+        <figure><img src="assets/img/maps/nuke-a-site.webp" alt="Nuke : site A en intérieur"><figcaption><b>Nuke</b><span>Deux sites superposés</span></figcaption></figure>
+        <figure><img src="assets/img/maps/ancient-a-site.webp" alt="Ancient : ruelles de pierre près du site A"><figcaption><b>Ancient</b><span>Ruelles serrées</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 24 · Découvrir Dust II -->
+    <section class="slide dark map-slide" data-title="Découvrir Dust II" data-chapter="Jouer ensemble" data-kind="Carte">
+      <div class="map-area" data-map="explore" data-labels="none" data-label="Radar de Dust II avec noms de zones, itinéraires et spawns">
+        <div class="tm-side">
+          <div class="tm-tools">
+            <button type="button" class="primary-button" data-tm="reveal-labels">Zone suivante</button>
+            <label class="switch"><input type="checkbox" data-layer="labels"> Noms</label>
+            <label class="switch"><input type="checkbox" data-base-routes> Itinéraires</label>
+            <label class="switch"><input type="checkbox" data-layer="markers"> Spawns</label>
+          </div>
+          <p class="tm-sub">Mettre en évidence</p>
+          <div class="zone-list">
+            <button data-highlight="site-a">Site A</button><button data-highlight="site-b">Site B</button><button data-highlight="mid">Mid</button><button data-highlight="long-a">Long A</button><button data-highlight="short-a">Short A</button><button data-highlight="upper-tunnels">Upper Tunnels</button><button data-highlight="lower-tunnels">Lower Tunnels</button><button data-highlight="mid-doors">Mid Doors</button><button data-highlight="t-spawn">Spawn T</button><button data-highlight="ct-spawn">Spawn CT</button>
+          </div>
+          <p class="tm-status" aria-live="polite"></p>
+          <ul class="tm-legend"></ul>
+        </div>
+      </div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">LA CARTE DE RÉFÉRENCE</p>
+        <h2 class="reveal">DÉCOUVRIR<br><em>DUST II.</em></h2>
+        <p class="lead reveal">Deux sites en haut. Deux spawns opposés. Trois couloirs entre les deux.</p>
+        <p class="footnote reveal">Radar officiel du jeu. Les noms de zones (callouts) sont ceux de la communauté.</p>
+      </div>
+    </section>
+
+    <!-- 25 · Lire la carte -->
+    <section class="slide dark map-slide mapread-slide" data-title="Activité · Savez-vous lire la carte ?" data-chapter="Jouer ensemble" data-kind="Activité">
+      <div class="quiz-panel map-quiz" data-quiz="mapread"></div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">ACTIVITÉ · REPÈRES SPATIAUX</p>
+        <h2 class="reveal">SAVEZ-VOUS<br><em>LIRE LA CARTE&nbsp;?</em></h2>
+        <p class="lead reveal">Le groupe désigne la zone, le formateur clique.</p>
+        <p class="footnote reveal">Sans souris : Tab jusqu’à une zone numérotée, puis Entrée. Version courte : A, B et Mid.</p>
+      </div>
+    </section>
+
+    <!-- 26 · Communiquer -->
+    <section class="slide dark comms-slide" data-title="Communiquer efficacement" data-chapter="Jouer ensemble">
+      <div class="content wide">
+        <p class="eyebrow reveal">UNE INFORMATION UTILE, EN UNE PHRASE</p>
+        <h2 class="reveal">COMMUNIQUER <em>EFFICACEMENT.</em></h2>
+      </div>
+      <div class="comms reveal">
+        <div class="msg bad"><span class="msg-tag"><svg><use href="#i-cross"/></svg>Inutilisable</span><p>« Il est là-bas&nbsp;! Venez vite&nbsp;! »</p></div>
+        <div class="msg good"><span class="msg-tag"><svg><use href="#i-check"/></svg>Exploitable</span><p>« <mark class="m-count">Deux adversaires</mark> <mark class="m-where">Long A</mark>, <mark class="m-action">ils avancent vers A</mark>. »</p>
+          <ul class="msg-keys"><li class="m-where">Où&nbsp;?</li><li class="m-count">Combien&nbsp;?</li><li class="m-action">Quelle action&nbsp;?</li></ul></div>
+      </div>
+      <dl class="glossary reveal">
+        <div><dt>Callout</dt><dd>Nom court d’une zone</dd></div>
+        <div><dt>Rotate</dt><dd>Se déplacer pour soutenir une autre zone</dd></div>
+        <div><dt>Rush</dt><dd>Attaque rapide et collective</dd></div>
+        <div><dt>Trade</dt><dd>Éliminer l’adversaire qui vient de tuer un coéquipier</dd></div>
+      </dl>
+      <div class="callout-drill reveal">
+        <svg viewBox="560 420 440 480" role="img" aria-label="Extrait du radar de Dust II : un adversaire repéré près de Long Doors, en direction de Long A">
+          <image href="assets/img/maps/dust2-radar.webp" x="0" y="0" width="1024" height="1024"/>
+          <path class="drill-arrow" d="M708 640 V 560 L 760 520"/>
+          <g class="drill-enemy" transform="translate(708 650)"><path d="M0-26 26 0 0 26-26 0Z"/><text dy="9">1</text></g>
+        </svg>
+        <div><b>À vous</b><span>Formulez l’annonce.</span><button type="button" class="ghost-button" data-reveal aria-controls="ans-callout">Exemple</button><p id="ans-callout" class="answer" hidden>« Un T Long Doors, il pousse vers Long A. »</p></div>
+      </div>
+    </section>
+
+    <!-- 27 · Défendre -->
+    <section class="slide dark defend-slide" data-title="Défendre : contrôler l’espace" data-chapter="Jouer ensemble">
+      <figure class="side-photo reveal"><img src="assets/img/maps/dust2-b-site.webp" alt="Dust II : le site B vu depuis l’arrière, plateformes et caisses"><figcaption>DUST II · SITE B</figcaption></figure>
+      <div class="content">
+        <p class="eyebrow reveal">DÉFENSE · CT</p>
+        <h2 class="reveal">DÉFENDRE,<br><em>C’EST CONTRÔLER.</em></h2>
+        <ol class="principles reveal"><li><span>01</span><b>Observer</b></li><li><span>02</span><b>Ralentir</b></li><li><span>03</span><b>Protéger</b></li></ol>
+        <p class="chips-label reveal">Un défenseur utile peut aussi&nbsp;:</p>
+        <ul class="chips reveal"><li>Communiquer</li><li>Retarder</li><li>Garder sa position</li><li>Attendre du soutien</li></ul>
+        <blockquote class="quote reveal">« Survivre et informer peut être plus utile que chercher un duel. »</blockquote>
+      </div>
+    </section>
+
+    <!-- 28 · Placement CT -->
+    <section class="slide dark map-slide" data-title="Placement CT sur Dust II" data-chapter="Jouer ensemble" data-kind="Carte">
+      <div class="map-area" data-map="scenario" data-scenario="defense" data-labels="main" data-label="Radar de Dust II : dispositif défensif 2-1-2">
+        <div class="tm-side">
+          <ol class="tm-steps"><li>Spawn</li><li>Défenseurs</li><li>Secteurs</li><li>Soutien</li><li>Rotations</li></ol>
+          <div class="tm-tools"><button type="button" class="ghost-button" data-tm="prev">←</button><button type="button" class="primary-button" data-tm="next">Étape suivante</button><button type="button" class="ghost-button" data-tm="reset">↺</button></div>
+          <p class="tm-step"></p>
+          <p class="tm-status" aria-live="polite"></p>
+          <fieldset class="layers"><legend>Couches</legend>
+            <label class="switch"><input type="checkbox" data-layer="labels"> Noms</label><label class="switch"><input type="checkbox" data-layer="markers"> Joueurs</label><label class="switch"><input type="checkbox" data-layer="sights"> Vision</label><label class="switch"><input type="checkbox" data-layer="routes"> Flèches</label><label class="switch"><input type="checkbox" data-layer="areas"> Zones</label>
+          </fieldset>
+          <ul class="tm-legend"></ul>
+        </div>
+      </div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">DÉFENSE · EXEMPLE</p>
+        <h2 class="reveal">UN DISPOSITIF<br><em>2-1-2.</em></h2>
+        <ul class="roster ct reveal"><li><b>CT1</b>Long A</li><li><b>CT2</b>A / Short A</li><li><b>CT3</b>Mid</li><li><b>CT4</b>B / Tunnels</li><li><b>CT5</b>B / Doors</li></ul>
+        <p class="footnote reveal">Un exemple pour apprendre, pas une stratégie universelle.</p>
+      </div>
+    </section>
+
+    <!-- 29 · Rotation -->
+    <section class="slide dark map-slide rotation-slide" data-title="Activité · Ils arrivent sur A" data-chapter="Jouer ensemble" data-kind="Activité">
+      <div class="map-area" data-map="rotation" data-scenario="rotation" data-labels="main" data-label="Radar de Dust II : défenseurs déplaçables, adversaires vus Long A">
+        <div class="tm-side">
+          <div class="tm-tools"><button type="button" class="ghost-button" data-tm="prev">←</button><button type="button" class="ghost-button" data-tm="next">Étape →</button><button type="button" class="primary-button" data-tm="solution">Révéler une solution</button><button type="button" class="ghost-button" data-tm="reset">↺</button></div>
+          <p class="tm-step"></p>
+          <p class="tm-status" aria-live="polite"></p>
+          <p class="tm-hint">Glissez les CT pour illustrer les propositions. Clavier : Tab, puis flèches.</p>
+          <ul class="tm-legend"></ul>
+        </div>
+      </div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">ACTIVITÉ · DÉFENSE</p>
+        <h2 class="reveal">ILS ARRIVENT<br><em>SUR A.</em></h2>
+        <div class="quiz-panel compact narrow reveal" data-quiz="rotation"></div>
+      </div>
+    </section>
+
+    <!-- 30 · Retake -->
+    <section class="slide dark map-slide" data-title="Reprendre un site" data-chapter="Jouer ensemble" data-kind="Carte">
+      <div class="map-area" data-map="scenario" data-scenario="retake" data-labels="main" data-label="Radar de Dust II : reprise du site A après la pose de la bombe">
+        <div class="tm-side">
+          <ol class="tm-steps"><li>Bombe posée</li><li>Regroupement</li><li>Information</li><li>Grenades</li><li>Reprise</li><li>Désamorçage</li></ol>
+          <div class="tm-tools"><button type="button" class="ghost-button" data-tm="prev">←</button><button type="button" class="primary-button" data-tm="next">Étape suivante</button><button type="button" class="ghost-button" data-tm="reset">↺</button></div>
+          <p class="tm-step"></p>
+          <p class="tm-status" aria-live="polite"></p>
+          <ul class="tm-legend"></ul>
+        </div>
+      </div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">RETAKE · REPRENDRE UN SITE APRÈS LA POSE</p>
+        <h2 class="reveal">REPRENDRE<br><em>ENSEMBLE.</em></h2>
+        <div class="bomb-clock reveal"><div><strong>40 s</strong><span>avant l’explosion</span></div><div><strong>10 s</strong><span>pour désamorcer, 5 s avec kit</span></div></div>
+        <p class="footnote reveal">Pas toujours possible : le temps restant et les ressources décident.</p>
+      </div>
+    </section>
+
+    <!-- 31 · Attaquer -->
+    <section class="slide dark attack-slide" data-title="Attaquer : créer un avantage" data-chapter="Jouer ensemble">
+      <figure class="side-photo left reveal"><img src="assets/img/maps/dust2-outside-long.webp" alt="Dust II : la zone devant Long Doors, côté attaque"><figcaption>DUST II · OUTSIDE LONG</figcaption></figure>
+      <div class="content">
+        <p class="eyebrow reveal">ATTAQUE · T</p>
+        <h2 class="reveal">ATTAQUER,<br><em>C’EST CRÉER UN AVANTAGE.</em></h2>
+        <ol class="principles reveal"><li><span>01</span><b>Choisir un objectif</b></li><li><span>02</span><b>Créer une ouverture</b></li><li><span>03</span><b>Se synchroniser</b></li></ol>
+        <ul class="roles reveal">
+          <li><span class="badge">E</span><b>Entry</b><small>Entre en premier</small></li>
+          <li><span class="badge">S</span><b>Support</b><small>Facilite l’entrée</small></li>
+          <li><span class="badge">TR</span><b>Trade</b><small>Suit et répond</small></li>
+          <li><span class="badge c4">C4</span><b>Porteur</b><small>Apporte la bombe</small></li>
+        </ul>
+        <p class="footnote reveal">Des rôles flexibles : ils changent selon le round.</p>
+      </div>
+    </section>
+
+    <!-- 32 · Attaque A -->
+    <section class="slide dark map-slide" data-title="Attaque coordonnée sur A" data-chapter="Jouer ensemble" data-kind="Carte">
+      <div class="map-area" data-map="scenario" data-scenario="attackA" data-labels="main" data-label="Radar de Dust II : attaque coordonnée du site A par Long et Short">
+        <div class="tm-side">
+          <ol class="tm-steps"><li>Spawn</li><li>Position</li><li>Préparation</li><li>Stuff</li><li>Progression</li><li>Pose</li><li>Protection</li></ol>
+          <div class="tm-tools"><button type="button" class="ghost-button" data-tm="prev">←</button><button type="button" class="primary-button" data-tm="next">Étape suivante</button><button type="button" class="ghost-button" data-tm="play" aria-pressed="false">Lecture</button><button type="button" class="ghost-button" data-tm="reset">↺</button></div>
+          <p class="tm-step"></p>
+          <p class="tm-status" aria-live="polite"></p>
+          <ul class="tm-legend"></ul>
+        </div>
+      </div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">ATTAQUE · EXEMPLE SUR A</p>
+        <h2 class="reveal">TROIS PAR LONG.<br><em>DEUX PAR SHORT.</em></h2>
+        <ul class="roster t reveal"><li><b>T1</b>Entry · Long</li><li><b>T2</b>Porteur · Long</li><li><b>T3</b>Trade · Long</li><li><b>T4</b>Support · Mid</li><li><b>T5</b>Entry · Short</li></ul>
+        <p class="footnote reveal">Smokes aux points d’impact des lineups officielles du jeu. Positions illustratives.</p>
+      </div>
+    </section>
+
+    <!-- 33 · Attaque B -->
+    <section class="slide dark map-slide sandbox-slide" data-title="Activité · À vous d’attaquer B" data-chapter="Jouer ensemble" data-kind="Atelier">
+      <div class="map-area" data-map="sandbox" data-scenario="attackB" data-labels="main" data-label="Tableau tactique : cinq attaquants à placer pour attaquer le site B">
+        <div class="tm-side">
+          <p class="tm-sub">Rôles <span class="tm-selection">Sélection : aucun joueur</span></p>
+          <div class="tool-row"><button data-role="Entry">Entry</button><button data-role="Trade">Trade</button><button data-role="Support">Support</button><button data-role="C4">Bombe</button></div>
+          <p class="tm-sub">Stuff</p>
+          <div class="tool-row"><button data-tool="smoke">Smoke <em>×2</em></button><button data-tool="flash">Flash <em>×2</em></button><button data-tool="molotov">Molotov <em>×1</em></button></div>
+          <p class="tm-sub">Trajets</p>
+          <div class="tool-row"><button data-tool="route">Tracer</button><button type="button" data-tm="finish-route">Terminer</button><button data-route="tunnels">Tunnels → B</button><button data-route="mid-b">Mid → B</button></div>
+          <div class="tm-tools"><button type="button" class="ghost-button" data-tm="delete">Supprimer</button><button type="button" class="ghost-button" data-tm="reset">Réinitialiser</button></div>
+          <div class="tm-tools"><button type="button" class="primary-button" data-tm="solution" data-step="1">Solution : le plan</button><button type="button" class="ghost-button" data-tm="solution" data-step="2">Après la pose</button></div>
+          <p class="tm-status" aria-live="polite"></p>
+          <ul class="tm-legend"></ul>
+        </div>
+      </div>
+      <div class="map-copy">
+        <p class="eyebrow reveal">ATELIER PRINCIPAL · 5 T</p>
+        <h2 class="reveal">À VOUS<br><em>D’ATTAQUER B.</em></h2>
+        <p class="kit-line reveal"><span>2 smokes</span><span>2 flashs</span><span>1 Molotov</span><span>1 bombe</span></p>
+        <ol class="questions reveal"><li>Quel chemin&nbsp;?</li><li>Qui ouvre le passage&nbsp;?</li><li>Qui lance quoi&nbsp;?</li><li>Qui porte la bombe&nbsp;?</li><li>Et après la pose&nbsp;?</li></ol>
+      </div>
+    </section>
+
+    <!-- 34 · Synthèse CT / T -->
+    <section class="slide dark logic-slide" data-title="Deux camps, une même logique" data-chapter="Jouer ensemble">
+      <div class="content wide">
+        <p class="eyebrow reveal">SYNTHÈSE</p>
+        <h2 class="reveal">DEUX CAMPS. <em>UNE MÊME LOGIQUE.</em></h2>
+      </div>
+      <div class="logic reveal">
+        <ul class="side ct"><li class="head">CT</li><li>Protéger l’espace</li><li>Collecter l’information</li><li>Retarder</li><li>Adapter les rotations</li></ul>
+        <ul class="core"><li>Économie</li><li>Stuff</li><li>Communication</li><li>Coopération</li></ul>
+        <ul class="side t"><li class="head">T</li><li>Conquérir l’espace</li><li>Exploiter l’information</li><li>Créer une ouverture</li><li>Synchroniser les entrées</li></ul>
+      </div>
+    </section>
+
+    <!-- 35 · Ouverture 04 -->
+    <section class="slide photo-slide part end-round" data-title="04 · Valider" data-chapter="Valider">
+      <img class="backdrop" src="assets/img/backgrounds/explosion.webp" alt="">
+      <div class="shade"></div>
+      <div class="round-banner reveal" aria-hidden="true"><span>FIN DU ROUND</span><b>ET MAINTENANT&nbsp;?</b></div>
+      <div class="content">
+        <span class="part-number reveal">04</span>
+        <h2 class="reveal">VALIDER</h2>
+        <p class="lead reveal">Vérifier et consolider ses acquis.</p>
+        <ol class="part-seq reveal"><li>Quiz final</li><li>Mesure de progression</li><li>Conclusion</li></ol>
+      </div>
+    </section>
+
+    <!-- 36 · Quiz final -->
+    <section class="slide dark quiz-slide final-quiz" data-title="Quiz final" data-chapter="Valider" data-kind="Quiz">
+      <div class="content">
+        <p class="eyebrow reveal">QUIZ FINAL · 8 QUESTIONS</p>
+        <h2 class="reveal">ET<br>MAINTENANT<em>&nbsp;?</em></h2>
+        <p class="lead reveal">Cinq questions déjà posées, trois mises en application.</p>
+        <p class="footnote reveal">Environ 30 secondes par question.</p>
+      </div>
+      <div class="quiz-panel reveal" data-quiz="final"></div>
+    </section>
+
+    <!-- 37 · Mesurer les acquis -->
+    <section class="slide dark results-slide" data-title="Mesurer les acquis" data-chapter="Valider" data-kind="Résultats">
+      <div class="content wide">
+        <p class="eyebrow reveal">AVANT / APRÈS · 5 QUESTIONS COMMUNES</p>
+        <h2 class="reveal">MESURER <em>LES ACQUIS.</em></h2>
+      </div>
+      <div class="results reveal" data-results data-no-swipe>
+        <div class="results-empty"><b>Résultats à renseigner pendant la formation.</b><span>Saisissez les réponses du quiz diagnostique et du quiz final : la comparaison apparaîtra ici.</span></div>
+        <div class="results-data" hidden>
+          <div class="kpis">
+            <div><span>Score initial</span><strong data-kpi="before">—</strong></div>
+            <div><span>Score final</span><strong data-kpi="after">—</strong></div>
+            <div class="delta"><span>Progression</span><strong data-kpi="delta">—</strong><small data-kpi="pairs"></small></div>
+            <div class="goal"><span>Objectif indicatif</span><strong>80 %</strong></div>
+          </div>
+          <div class="results-chart" aria-label="Bonnes réponses par question commune, avant et après"></div>
+          <ul class="chart-legend"><li class="before">Diagnostic</li><li class="after">Final</li><li class="goal">Objectif 80 %</li></ul>
+          <div class="results-lists"><div><h3>Notions acquises</h3><ul data-list="ok"></ul></div><div><h3>À consolider</h3><ul data-list="todo"></ul></div></div>
+        </div>
+        <p class="results-note">Réussir aujourd’hui ne prouve pas qu’on s’en souviendra demain. <button type="button" class="link-button" data-reset-all>Effacer les données locales</button></p>
+      </div>
+    </section>
+
+    <!-- 38 · Conclusion -->
+    <section class="slide dark conclusion-slide" data-title="Conclusion" data-chapter="Valider">
+      <div class="content wide">
+        <p class="eyebrow reveal">À RETENIR</p>
+        <h2 class="reveal">TROIS RÉFLEXES <em>POUR VOTRE PREMIÈRE PARTIE.</em></h2>
+      </div>
+      <ol class="takeaways reveal">
+        <li class="t1"><img src="assets/img/maps/dust2-radar.webp" alt=""><span>01</span><b>Jouez l’objectif.</b><small>Règles, sites, conditions de victoire.</small></li>
+        <li class="t2"><img src="assets/img/grenades/smokegrenade.webp" alt=""><span>02</span><b>Utilisez vos ressources.</b><small>Achats, équipement et grenades coordonnés.</small></li>
+        <li class="t3"><img src="assets/img/backgrounds/squad-ct.webp" alt=""><span>03</span><b>Jouez ensemble.</b><small>Informer, communiquer, se synchroniser.</small></li>
+      </ol>
+      <p class="next-step reveal"><b>À vous :</b> reformulez une notion. <b>Demain :</b> une première partie ou un nouveau quiz pour réactiver.</p>
+    </section>
+
+    <!-- 39 · Merci -->
+    <section class="slide photo-slide thanks" data-title="Merci !" data-chapter="Valider">
+      <img class="backdrop" src="assets/img/backgrounds/ct-advance.webp" alt="Deux Counter-Terrorists avancent ensemble sur une place">
+      <div class="shade"></div>
+      <div class="content">
+        <p class="eyebrow reveal">FIN DU BRIEFING</p>
+        <h2 class="reveal">GOOD LUCK,<br><em>HAVE FUN.</em></h2>
+        <p class="thanks-q reveal">Merci&nbsp;! Avez-vous des questions&nbsp;?</p>
+        <blockquote class="quote reveal">« Un bon joueur remporte des duels.<br>Une bonne équipe remporte des rounds. »</blockquote>
+        <p class="names reveal">Armand ZIREG · Ethan SIEGLER · Maël BODIN<span>ENSAR · A3 · Ingénierie de formation · 2026-2027</span></p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="controls">
+    <div class="control-left"><button id="overview-button" type="button" class="icon-button" title="Sélecteur de slides (S)" aria-label="Ouvrir le sélecteur de slides"><svg><use href="#i-grid"/></svg></button><span id="chapter-name">Introduction</span></div>
+    <div class="control-middle"><span id="deck-info"></span><button id="sources-button" type="button" title="Sources, crédits et documents formateurs">Sources &amp; infos</button></div>
+    <div class="control-right"><button id="fullscreen-button" type="button" class="icon-button" title="Plein écran (F)" aria-label="Activer le plein écran"><svg><use href="#i-expand"/></svg></button><span id="slide-counter" aria-live="polite" aria-atomic="true">01 / 39</span><button id="previous" type="button" class="nav-button" aria-label="Slide précédente"><svg><use href="#i-arrow"/></svg></button><button id="next" type="button" class="nav-button" aria-label="Slide suivante"><svg><use href="#i-arrow"/></svg></button></div>
+  </footer><div class="progress-track"><div id="progress"></div></div>
+  <section id="timer-panel" class="timer-panel" hidden aria-label="Chronomètre de la formation">
+    <span class="t-seq" data-t="seq"></span>
+    <span class="t-plan">Prévu <b data-t="plan"></b></span>
+    <span class="t-val"><small>Écoulé</small><strong data-t="elapsed">00:00</strong></span>
+    <span class="t-val"><small>Reste</small><strong data-t="left">45:00</strong></span>
+    <span data-t="drift"></span>
+    <button type="button" class="t-main" data-t="toggle">Démarrer</button>
+    <button type="button" class="t-icon" data-t="reset" aria-label="Réinitialiser le chronomètre" title="Réinitialiser">↺</button>
+    <button type="button" class="t-icon" data-t="close" aria-label="Masquer le chronomètre" title="Masquer (T)">×</button>
+    <div class="timer-bar" aria-hidden="true"><i></i></div>
+  </section>
+  <span id="status-message" role="status"></span>
+</main>
+
+<dialog id="overview" aria-labelledby="overview-title"><div class="dialog-header"><div><p class="eyebrow">COUNTER-STRIKE 2 · BRIEFING</p><h2 id="overview-title">Choisir une slide</h2></div><button type="button" class="close-dialog" aria-label="Fermer le sélecteur">×</button></div><div id="overview-grid"></div><p class="dialog-tip">Flèches : naviguer · Début / Fin · S : sélecteur · F : plein écran · T : chronomètre · Échap : fermer</p></dialog>
+<dialog id="sources" aria-labelledby="sources-title"><div class="dialog-header"><div><p class="eyebrow">COUNTER-STRIKE 2 · BRIEFING</p><h2 id="sources-title">Sources &amp; infos</h2></div><button type="button" class="close-dialog" aria-label="Fermer les sources">×</button></div><div class="sources-copy">
+  <h3>Documents des formateurs</h3>
+  <ul>
+    <li><a href="formateurs.html" target="_blank" rel="noopener">Guide d’animation</a> : déroulé slide par slide, questions, réponses attendues, transitions, minutage.</li>
+    <li><a href="dossier-pedagogique.html" target="_blank" rel="noopener">Dossier pédagogique</a> : fiche pédagogique, scénario de 45 minutes, justification des choix, grille d’évaluation, questionnaires.</li>
+  </ul>
+  <p>Ces pages sont séparées du diaporama pour ne pas projeter les corrections. Ce n’est pas une protection : toute personne ayant accès à la présentation peut les ouvrir.</p>
+  <h3>Références pédagogiques</h3>
+  <ul class="refs">
+    <li>DEHAENE S. (2018). <i>Apprendre ! Les talents du cerveau, le défi des machines</i>. Odile Jacob.</li>
+    <li>SWELLER J. (1988). <i>Cognitive load during problem solving: Effects on learning</i>. Cognitive Science, 12(2), 257-285.</li>
+    <li>TEDESCO A. <i>Ingénierie de formation</i>. Cours, ENSAR — Université de Poitiers, A3, 2026-2027.</li>
+    <li>TEDESCO A. <i>Psychologie et prévention des risques</i>. Cours, ENSAR — Université de Poitiers.</li>
+  </ul>
+  <h3>Sources techniques du jeu</h3>
+  <ul class="refs">
+    <li>VALVE (2023). <i>Counter-Strike 2</i>. Site officiel. <a href="https://www.counter-strike.net/cs2" target="_blank" rel="noopener noreferrer">counter-strike.net/cs2</a></li>
+    <li>VALVE (2026). <i>Counter-Strike 2 — page Steam</i>. <a href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener noreferrer">store.steampowered.com/app/730</a></li>
+    <li>LIQUIPEDIA (2026). <i>Counter-Strike 2</i> : sortie le 27 septembre 2023, conditions de victoire, matchs en 24 rounds, premier à 13. <a href="https://liquipedia.net/counterstrike/Counter-Strike_2" target="_blank" rel="noopener noreferrer">liquipedia.net</a></li>
+    <li>LIQUIPEDIA (2026). <i>Dust II (CS2)</i>. <a href="https://liquipedia.net/counterstrike/Dust_II/cs2" target="_blank" rel="noopener noreferrer">liquipedia.net</a></li>
+    <li>CS2.GS (2026). <i>Weapons</i>, <i>Dust II</i>, <i>Grenade lineups</i> : prix, radar et lineups lus dans les fichiers du jeu, base du 7 décembre 2026. Projet de fans non affilié à Valve. <a href="https://cs2.gs/maps/dust-ii/" target="_blank" rel="noopener noreferrer">cs2.gs</a></li>
+  </ul>
+  <h3>Précisions</h3>
+  <ul>
+    <li><b>Règles :</b> mode compétitif standard (désamorçage). Temps de round, bombe (40 s) et désamorçage (10 s, 5 s avec kit) selon les réglages officiels ; un serveur personnalisé peut différer.</li>
+    <li><b>Prix :</b> relevés le 7 décembre 2026, regroupés dans <code>activities.js</code> (objet <code>ECONOMY</code>). Valve modifie parfois les prix : vérifier avant chaque session.</li>
+    <li><b>Grenades :</b> au plus 4 par joueur, dont 2 flashbangs ; une seule de chaque autre type. Molotov réservée aux T, incendiaire aux CT.</li>
+    <li><b>Dust II :</b> radar officiel du jeu. Les noms de zones sont des usages de la communauté. Les smokes A Cross, CT, Mid CT et B Doors reprennent les points d’impact des lineups officielles de Valve ; « Window » et les autres positions sont pédagogiques et approximatives. Toutes les trajectoires ont été vérifiées sur le radar : aucune ne traverse un mur.</li>
+    <li><b>Simulation :</b> le simulateur d’achat et le démonstrateur de grenades sont des outils pédagogiques, pas des reproductions de l’interface du jeu.</li>
+    <li><b>Résultats :</b> enregistrés uniquement dans ce navigateur, sans réseau ni donnée personnelle. Aucune synchronisation entre appareils.</li>
+  </ul>
+  <h3>Crédits des images</h3>
+  <ul>
+    <li><b>Captures du jeu</b> (couverture, ouvertures de partie, équipes, visée, fin) : captures promotionnelles officielles de la page Steam de Counter-Strike 2, © Valve Corporation.</li>
+    <li><b>Dust II et Nuke</b> : images officielles du site counter-strike.net, © Valve Corporation.</li>
+    <li><b>Mirage, Inferno, Ancient</b> : captures du jeu publiées sur Liquipedia (pages Mirage, Inferno et Ancient), contenu du jeu © Valve Corporation.</li>
+    <li><b>Radar de Dust II, armes, grenades, icônes d’équipement</b> : ressources extraites du jeu, diffusées par cs2.gs, © Valve Corporation.</li>
+    <li><b>Schémas, démonstrateur, cycle économique, tableau tactique</b> : créations originales en SVG pour cette formation.</li>
+  </ul>
+  <h3>Licences</h3>
+  <p>Contenus du jeu © Valve Corporation, utilisés sans affiliation, à des fins d’illustration pédagogique non commerciale, sur une plateforme privée avec authentification. Aucune licence ouverte ne couvre ces images : ne pas les réutiliser hors de ce cadre. Typographies : Barlow Condensed (The Barlow Project Authors) et DM Sans (The DM Sans Project Authors), SIL Open Font License 1.1, fichiers et licences dans <code>assets/fonts/</code>.</p>
+  <h3>Navigation</h3>
+  <p>Flèches, Espace ou molette pour avancer · Début / Fin · S : sélecteur · F : plein écran · T : chronomètre facultatif · Ctrl+P : export PDF, une slide par page. Les activités se pilotent à la souris, au tactile ou au clavier (Tab, Entrée, flèches sur les marqueurs).</p>
+</div></dialog>
+<noscript><div class="noscript">Activez JavaScript pour naviguer dans le diaporama et utiliser les activités. Aucun serveur ni accès Internet n’est nécessaire.</div></noscript>
+</body>
+</html>

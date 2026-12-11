@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossier pédagogique — Counter-Strike 2</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+  <script src="plan.js"></script>
+  <script src="quiz.js"></script>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-head">
+    <p class="kicker">Counter-Strike 2 · De débutant à coéquipier · Document enseignant</p>
+    <h1>Dossier pédagogique</h1>
+    <p>Fiche pédagogique, scénario de 45 minutes, justification des choix, dispositif d’évaluation et questionnaires. Document d’accompagnement du diaporama, séparé de la navigation des slides.</p>
+    <nav aria-label="Sommaire du dossier"><a href="#fiche">1. Fiche pédagogique</a><a href="#scenario">2. Scénario</a><a href="#justification">3. Justification</a><a href="#evaluation">4. Évaluation</a><a href="#annexes">5. Questionnaires</a><a href="#references">6. Références</a><a href="index.html">Diaporama</a><a href="formateurs.html">Guide formateurs</a></nav>
+  </header>
+  <main class="doc-body">
+    <div class="toolbar no-print"><button type="button" onclick="window.print()">Imprimer le dossier</button></div>
+
+    <h2 id="fiche">1. Fiche pédagogique</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Intitulé</th><td>Counter-Strike 2 — De débutant à coéquipier. « Comprendre. Décider. Coopérer. »</td></tr>
+        <tr><th scope="row">Contexte</th><td>Module « Ingénierie de formation », ENSAR — Université de Poitiers, troisième année du cycle ingénieur (A3), année 2026-2027. Enseignant : Adrien TEDESCO. Consigne : concevoir, préparer et animer une séquence de formation de 45 minutes au plus, en groupe.</td></tr>
+        <tr><th scope="row">Public cible</th><td>Étudiants qui n’ont jamais joué à Counter-Strike 2 ou qui le connaissent superficiellement. Quelques joueurs expérimentés peuvent être présents. Groupe de taille variable, en salle, face à un vidéoprojecteur.</td></tr>
+        <tr><th scope="row">Besoin</th><td>Situation de départ : « Vous venez de rejoindre une équipe de Counter-Strike 2 et vous devez apprendre à jouer votre première partie compétitive. » Un débutant est vite perdu : règles implicites, vocabulaire anglais, économie, cartes, attentes de l’équipe. La formation lui donne les repères pour comprendre ce qui se passe et contribuer au collectif, plutôt que de se limiter au tir.</td></tr>
+        <tr><th scope="row">Prérequis</th><td>Aucun prérequis obligatoire. Aucune pratique du jeu n’est demandée pendant la séance.</td></tr>
+        <tr><th scope="row">Objectif général</th><td>Être capable de comprendre le déroulement d’une partie compétitive de Counter-Strike 2 et d’y prendre des décisions simples au service de son équipe.</td></tr>
+        <tr><th scope="row">Objectifs opérationnels</th><td>À l’issue de la formation, le participant est capable de :<ol id="objectives"></ol></td></tr>
+        <tr><th scope="row">Durée</th><td>45 minutes : 4 parties, 10 séquences, 39 slides (détail au point 2).</td></tr>
+        <tr><th scope="row">Formateurs</th><td id="trainers-cell"></td></tr>
+        <tr><th scope="row">Moyens matériels</th><td>Salle avec vidéoprojecteur ; ordinateur avec un navigateur récent (Chrome, Edge, Firefox, Safari) ; souris ou écran tactile. Le diaporama fonctionne sans connexion Internet, y compris ouvert directement depuis le fichier <code>index.html</code>. Facultatif : télécommande de présentation (flèches), second écran pour le guide formateurs.</td></tr>
+        <tr><th scope="row">Modalités d’apprentissage</th><td>Exposé interactif court et illustré ; questions au public à main levée ; démonstrations pas à pas (grenades, défense, attaque) ; activités de décision collective (achats, grenades, rotation) ; manipulation d’une carte tactique de Dust II ; atelier principal de construction d’une attaque ; reformulation finale.</td></tr>
+        <tr><th scope="row">Modalités d’évaluation</th><td>Diagnostique : sondage de niveau et quiz de 5 questions. Formative : six activités corrigées en direct. Finale : quiz de 8 questions, dont 5 comparables au diagnostic, avec calcul de la progression. Détail au point 4.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="scenario">2. Scénario pédagogique</h2>
+    <p>Les durées proviennent de <code>plan.js</code>, utilisé aussi par le chronomètre du diaporama et le guide formateurs : une seule source pour le minutage.</p>
+    <table id="scenario-table">
+      <thead><tr><th>Séquence</th><th>Durée</th><th>Objectif</th><th>Méthode</th><th>Activité du formateur</th><th>Activité des apprenants</th><th>Support</th><th>Indicateur d’évaluation</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td>Total</td><td id="scenario-total"></td><td colspan="6" id="scenario-check"></td></tr></tfoot>
+    </table>
+
+    <h2 id="justification">3. Justification des choix pédagogiques</h2>
+    <p>La conception s’appuie sur les quatre piliers de l’apprentissage décrits par Stanislas Dehaene (2018) : l’attention, l’engagement actif, le retour d’information et la consolidation. Ces notions sont appliquées dans le déroulé ; elles ne sont pas enseignées aux participants.</p>
+
+    <h3>Attention</h3>
+    <ul>
+      <li><b>Alternance régulière</b> : aucune séquence d’exposé ne dure plus de trois minutes sans question, manipulation ou activité. Les trois formateurs se relaient (changement de voix et de rythme).</li>
+      <li><b>Supports visuels</b> : une idée par slide, environ 40 mots visibles au plus, captures du jeu et schémas plutôt que listes. Code couleur stable : bleu pour les CT, orange pour les T, violet pour les activités.</li>
+      <li><b>Rythme</b> : minutage par slide, chronomètre facultatif, éléments raccourcissables identifiés à l’avance.</li>
+      <li><b>Questions au public</b> : une question sur la plupart des slides de contenu (voir guide formateurs), pour orienter l’attention vers l’essentiel avant l’explication.</li>
+    </ul>
+    <h3>Engagement actif</h3>
+    <ul>
+      <li><b>Choix économiques</b> : simulateur d’achat (budget, limites du jeu) puis décision collective à cinq joueurs.</li>
+      <li><b>Exercices de grenades</b> : quatre situations où il faut choisir et justifier.</li>
+      <li><b>Manipulation de Dust II</b> : révélation progressive des zones, puis identification sans les noms.</li>
+      <li><b>Situations collectives</b> : rotation défensive (marqueurs déplaçables) et atelier d’attaque de B, où le groupe construit son plan avant de voir une solution.</li>
+    </ul>
+    <h3>Retour d’information</h3>
+    <ul>
+      <li><b>Correction immédiate</b> : chaque question et chaque activité se termine par une correction affichée.</li>
+      <li><b>Explication des erreurs</b> : chaque correction explique pourquoi les autres choix posent problème (par exemple : tous les CT vers A ouvrent le site B).</li>
+      <li><b>Valorisation du raisonnement</b> : des réponses alternatives argumentées sont acceptées (grenades), la question ouverte du quiz final compte les réponses valides plutôt qu’une formulation unique.</li>
+    </ul>
+    <h3>Consolidation</h3>
+    <ul>
+      <li><b>Quiz final</b> : il reprend les notions du diagnostic sous une autre forme (ordre des réponses changé) et ajoute trois mises en application.</li>
+      <li><b>Reformulation</b> : en conclusion, un participant reformule une notion ; trois messages synthétiques sont répétés.</li>
+      <li><b>Réactivation proposée</b> : refaire le quiz en mode « Entraînement » quelques jours plus tard, ou jouer une première partie avec ces trois messages en tête.</li>
+    </ul>
+    <h3>Piège de l’expertise</h3>
+    <p>Un formateur qui maîtrise le jeu oublie ce qui était difficile au départ : vocabulaire implicite, raccourcis, évidences. Pour l’éviter : chaque terme anglais est expliqué à sa première apparition (stuff, callout, rotate, rush, trade, eco, full buy, force buy, entry, retake) ; le sondage et le quiz diagnostique révèlent le niveau réel ; le guide formateurs indique comment reformuler les réponses des joueurs expérimentés pour le reste du groupe.</p>
+    <h3>Du global au particulier, du simple au complexe</h3>
+    <p>La progression part des règles (qui gagne, comment), passe par les ressources (armes, argent, grenades), puis par l’espace (une carte, ses zones), et termine par des situations collectives de plus en plus ouvertes : une décision guidée (rotation, quatre choix) puis une construction libre (attaque de B). Sur Dust II, la complexité augmente aussi : zones seules, puis joueurs, puis lignes de vision, puis grenades et trajets.</p>
+    <h3>Limitation de la charge cognitive</h3>
+    <p>La mémoire de travail est limitée (Sweller, 1988) : les informations sont dosées. Les noms de zones apparaissent un par un, les couches de la carte s’activent séparément, les scénarios avancent étape par étape avec une légende qui ne montre que les symboles présents, et les prix sont regroupés dans un seul simulateur plutôt que dispersés.</p>
+    <h3>Autres concepts mobilisés</h3>
+    <ul class="pill-list">
+      <li>Mémoire de travail</li><li>Attention</li><li>Engagement actif</li><li>Retour d’information</li><li>Consolidation</li><li>Global → particulier</li><li>Simple → complexe</li><li>Expérimentation (simulateur, carte, atelier)</li><li>Reformulation</li><li>Valorisation de l’effort</li><li>Bienveillance (« ne pas savoir est normal »)</li><li>Adaptation au niveau (sondage, diagnostic)</li><li>Piège de l’expertise</li>
+    </ul>
+
+    <h2 id="evaluation">4. Évaluation</h2>
+    <h3>Trois temps d’évaluation</h3>
+    <table>
+      <thead><tr><th>Type</th><th>Moment</th><th>Outil</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><b>Diagnostique</b></td><td>Slides 6 et 7 (5 min)</td><td>Sondage de niveau (4 réponses) ; quiz de 5 questions (C1 à C5)</td><td>Adapter le rythme et le vocabulaire ; point de départ de la comparaison.</td></tr>
+        <tr><td><b>Formative</b></td><td>Slides 9, 16, 17, 21, 25, 26, 29, 33</td><td>Cas particulier, simulateur d’achat, achat en équipe, choix de grenades, lecture de carte, annonce, rotation, atelier d’attaque</td><td>Corriger au fil de l’eau, expliquer les erreurs, valoriser le raisonnement.</td></tr>
+        <tr><td><b>Finale</b></td><td>Slides 36 et 37 (4 min 45)</td><td>Quiz de 8 questions ; tableau de bord avant / après</td><td>Mesurer les acquis par objectif ; repérer les notions à consolider.</td></tr>
+      </tbody>
+    </table>
+    <h3>Grille d’évaluation</h3>
+    <table id="grid">
+      <thead><tr><th>Objectif</th><th>Situation</th><th>Critère de réussite</th></tr></thead>
+      <tbody>
+        <tr><td>O1 · Comprendre le déroulement d’un round</td><td>Quiz final Q1 et Q7 ; cas particulier (slide 9)</td><td>Réponse correcte (5 joueurs ; désamorcer après la pose)</td></tr>
+        <tr><td>O2 · Distinguer les objectifs T et CT</td><td>Quiz final Q2</td><td>Réponse correcte : poser et faire exploser la bombe</td></tr>
+        <tr><td>O3 · Identifier les familles d’armes</td><td>Questions orales (slides 13 et 14)</td><td>Associer un usage à une famille (longue ligne → fusil de précision)</td></tr>
+        <tr><td>O4 · Choisir ses achats</td><td>Activité économique (slides 16 et 17) ; quiz final Q4</td><td>Décision collective justifiée (eco coordonnée ou achat limité)</td></tr>
+        <tr><td>O5 · Identifier les grenades</td><td>Activité stuff (slide 21) ; quiz final Q3</td><td>Choix adapté à la situation et justifié</td></tr>
+        <tr><td>O6 · Lire Dust II</td><td>Carte interactive (slide 25) ; quiz final Q6</td><td>A, B et Mid identifiés (Long A en complément)</td></tr>
+        <tr><td>O7 · Communiquer</td><td>Callout (slide 26)</td><td>Information précise : lieu, nombre, action</td></tr>
+        <tr><td>O8 · Défendre</td><td>Rotation CT (slide 29) ; quiz final Q5</td><td>Couverture cohérente : information confirmée, soutien organisé, autres secteurs tenus</td></tr>
+        <tr><td>O9 · Attaquer</td><td>Mise en situation B (slide 33) ; quiz final Q8</td><td>Stratégie collective argumentée : chemin, rôles, grenades, porteur protégé, après-pose</td></tr>
+      </tbody>
+    </table>
+    <h3>Mesure de la progression</h3>
+    <ul>
+      <li>La comparaison avant / après porte <b>uniquement sur les cinq questions communes</b> (taille d’équipe, objectif des T, grenade qui masque, achats collectifs, une information ne justifie pas une rotation totale). Les questions 6 à 8 du quiz final ne sont pas comparées : elles n’ont pas d’équivalent dans le diagnostic.</li>
+      <li>Score d’une question : part des votes sur la bonne réponse si les mains levées sont saisies ; sinon 100 % ou 0 % selon la réponse retenue par le groupe. La progression n’est calculée que sur les questions renseignées dans les deux quiz.</li>
+      <li><b>Objectif indicatif</b> : 80 % de bonnes réponses sur les cinq questions comparables. Au-dessus de 80 %, une notion est affichée comme acquise ; en dessous, à consolider.</li>
+      <li><b>Limite</b> : ces résultats mesurent la compréhension immédiate de notions de base, à main levée. Ils ne constituent pas une mesure de la compétence réelle en partie compétitive, qui demande de la pratique. Aucun résultat n’est présenté ici : ils sont produits pendant la séance.</li>
+    </ul>
+    <p class="note">Les réponses sont enregistrées uniquement dans le navigateur de projection (localStorage), sans identifiant personnel, sans cookie ni transmission réseau.</p>
+
+    <h2 id="annexes">5. Questionnaires et activités</h2>
+    <p class="small">Générés à partir de la banque de questions du diaporama (<code>quiz.js</code>) : ce sont exactement les questions projetées.</p>
+    <div id="questionnaires"></div>
+
+    <h2 id="references">6. Références</h2>
+    <ul>
+      <li>DEHAENE S. (2018). <i>Apprendre ! Les talents du cerveau, le défi des machines</i>. Paris : Odile Jacob.</li>
+      <li>SWELLER J. (1988). Cognitive load during problem solving: Effects on learning. <i>Cognitive Science</i>, 12(2), 257-285.</li>
+      <li>TEDESCO A. <i>Ingénierie de formation</i>. Cours, ENSAR — Université de Poitiers, A3, 2026-2027.</li>
+      <li>TEDESCO A. <i>Psychologie et prévention des risques</i>. Cours, ENSAR — Université de Poitiers.</li>
+      <li>VALVE. <i>Counter-Strike 2</i>. <a href="https://www.counter-strike.net/cs2">counter-strike.net/cs2</a> et <a href="https://store.steampowered.com/app/730/CounterStrike_2/">page Steam</a>.</li>
+      <li>LIQUIPEDIA. <i>Counter-Strike 2</i> et <i>Dust II</i>. <a href="https://liquipedia.net/counterstrike/Counter-Strike_2">liquipedia.net/counterstrike</a>.</li>
+      <li>CS2.GS. Prix des armes, radar et lineups de Dust II lus dans les fichiers du jeu (base du 7 décembre 2026). <a href="https://cs2.gs/maps/dust-ii/">cs2.gs</a>.</li>
+    </ul>
+  </main>
+  <footer class="doc-foot">ENSAR · Ingénierie de formation · A. ZIREG · E. SIEGLER · M. BODIN · Enseignant : A. TEDESCO · 2026-2027</footer>
+</div>
+<script>
+const plan = window.CS2_PLAN;
+const quiz = window.CS2Quiz;
+const fmt = m => { const s = Math.round(m * 60); return s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s / 60} min`; };
+function cell(tr, text) { const td = document.createElement('td'); td.textContent = text; tr.append(td); return td; }
+
+// Objectifs opérationnels (mêmes codes que les quiz et le tableau de bord)
+const objectives = document.getElementById('objectives');
+for (const [code, text] of Object.entries(quiz.OBJECTIVES)) { const li = document.createElement('li'); li.textContent = `${text} (${code}).`; objectives.append(li); }
+// Formateurs et répartition
+const minutes = {};
+plan.sequences.forEach(s => { const who = window.CS2_TRAINERS.of(s.id); minutes[who] = (minutes[who] || 0) + s.minutes; });
+document.getElementById('trainers-cell').textContent = Object.entries(plan.trainers).map(([k, t]) => `${t.name} (${fmt(minutes[k] || 0)})`).join(' · ') + '. Le nom de famille de Maël est repris des autres présentations du groupe dans ce dépôt : à confirmer.';
+
+// Scénario : textes par séquence, durées issues de plan.js
+const SCENARIO = {
+  1: ['Situer le jeu et la mission ; poser un cadre bienveillant', 'Exposé interactif', 'Présente l’équipe, le plan, le jeu ; pose une question d’accroche', 'Écoutent, répondent à main levée', 'Slides 1 à 5 : couverture, sommaire, captures du jeu', 'Participation aux questions'],
+  2: ['Mesurer les représentations initiales (O1, O2, O4, O5, O8)', 'Évaluation diagnostique', 'Fait voter, saisit les réponses et les votes, corrige brièvement', 'Indiquent leur niveau, votent sur 5 questions', 'Slides 6 et 7 : sondage, quiz', 'Taux de bonnes réponses par question (C1 à C5)'],
+  3: ['Expliquer les règles d’un round et distinguer T et CT (O1, O2)', 'Exposé illustré + question', 'Explique camps, conditions de victoire, rythme ; démontre le placement du viseur', 'Répondent au cas particulier, posent des questions', 'Slides 8 à 11 : équipes, conditions, chronologie, visée', 'Réponse au cas particulier (bombe posée)'],
+  4: ['Identifier les familles d’armes ; raisonner l’économie collective (O3, O4)', 'Exposé + simulation + décision collective', 'Présente armes et prix, anime le simulateur, fait débattre l’achat d’équipe', 'Composent un achat, choisissent une décision collective', 'Slides 12 à 17 : armes, cycle économique, simulateur', 'Achat cohérent ; décision collective justifiée'],
+  5: ['Associer chaque grenade à son usage (O5)', 'Démonstration pas à pas + exercice', 'Présente les 5 grenades, déroule la démonstration, corrige les choix', 'Choisissent et justifient une grenade pour 4 situations', 'Slides 18 à 21 : onglets, démonstrateur, activité', 'Choix adapté et argumenté'],
+  6: ['Repérer les zones de Dust II ; formuler une annonce utile (O6, O7)', 'Découverte guidée + manipulation + exercice', 'Révèle les zones, fait identifier A, B, Mid, Long A, fait formuler une annonce', 'Désignent les zones, formulent un callout', 'Slides 22 à 26 : radar interactif, comparaison de messages', 'Zones identifiées ; annonce avec lieu, nombre, action'],
+  7: ['Proposer une organisation défensive simple (O8)', 'Démonstration animée + étude de cas', 'Déroule le placement 2-1-2 et la reprise de site, anime la rotation', 'Proposent une réaction, déplacent les défenseurs', 'Slides 27 à 30 : carte tactique animée', 'Réponse à la rotation ; couverture cohérente'],
+  8: ['Proposer une attaque collective cohérente (O9)', 'Démonstration animée + atelier de construction', 'Présente rôles et attaque de A, anime l’atelier B, révèle une solution', 'Construisent un plan d’attaque de B (chemin, rôles, grenades, porteur)', 'Slides 31 à 34 : carte tactique, tableau manipulable', 'Plan argumenté couvrant les cinq questions'],
+  9: ['Mesurer les acquis et la progression (O1 à O9)', 'Évaluation finale', 'Fait voter, saisit, corrige, commente le tableau de bord', 'Répondent aux 8 questions', 'Slides 35 à 37 : quiz final, résultats', 'Score final ; progression sur C1 à C5 ; objectif indicatif 80 %'],
+  10: ['Consolider et ouvrir', 'Synthèse + reformulation', 'Rappelle trois messages, sollicite une reformulation, propose une réactivation', 'Reformulent, posent leurs questions', 'Slides 38 et 39', 'Reformulation fidèle']
+};
+const body = document.querySelector('#scenario-table tbody');
+plan.sequences.forEach(seq => {
+  const tr = document.createElement('tr');
+  const first = cell(tr, `${seq.id}. ${seq.title}`);
+  const who = plan.trainers[window.CS2_TRAINERS.of(seq.id)].short;
+  const small = document.createElement('div'); small.className = 'small'; small.textContent = `${seq.part} · ${who}`; first.append(small);
+  cell(tr, fmt(seq.minutes));
+  SCENARIO[seq.id].forEach(text => cell(tr, text));
+  body.append(tr);
+});
+const total = plan.sequences.reduce((a, s) => a + s.minutes, 0);
+document.getElementById('scenario-total').textContent = fmt(total);
+const parts = {};
+plan.sequences.forEach(s => { parts[s.part] = (parts[s.part] || 0) + s.minutes; });
+document.getElementById('scenario-check').textContent = `${total === plan.totalMinutes ? 'Total conforme : 45 minutes.' : 'Attention : le total ne fait pas 45 minutes.'} Par partie : ${Object.entries(parts).map(([p, m]) => `${p} ${m} min`).join(' · ')}.`;
+
+// Questionnaires (générés depuis la banque de questions)
+const root = document.getElementById('questionnaires');
+const order = [['diagnostic', 'Quiz diagnostique (slide 7)'], ['final', 'Quiz final (slide 36)'], ['wincase', 'Cas particulier (slide 9)'], ['teambuy', 'Acheter en équipe (slide 17)'], ['stuff', 'Quel stuff utiliser ? (slide 21)'], ['mapread', 'Savez-vous lire la carte ? (slide 25)'], ['rotation', 'Ils arrivent sur A (slide 29)']];
+for (const [name, title] of order) {
+  const set = quiz.BANK[name];
+  const h = document.createElement('h3'); h.textContent = title; root.append(h);
+  const ol = document.createElement('ol'); ol.className = 'questionnaire';
+  for (const q of set.questions) {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = q.text; li.append(b);
+    const meta = document.createElement('div'); meta.className = 'small';
+    meta.textContent = `${q.objective} · ${quiz.OBJECTIVES[q.objective]}${q.common ? ` · question commune ${q.common}` : ''} · ${q.duration} s`;
+    li.append(meta);
+    if (q.choices) {
+      const choices = document.createElement('div');
+      choices.textContent = q.choices.map(([k, label]) => `${k.length === 1 ? k.toUpperCase() + ')' : '•'} ${label}`).join('   ');
+      li.append(choices);
+    }
+    const ans = document.createElement('div'); ans.className = 'ans';
+    if (q.kind === 'map') ans.textContent = `Attendu : ${q.targets.map(t => t[1]).join(', ')} désignés sur le radar.`;
+    else if (q.kind === 'open') ans.textContent = `Exemples attendus : ${q.expected.join(', ')}.`;
+    else {
+      const label = k => q.choices.find(c => c[0] === k)[1];
+      ans.textContent = `Réponse : ${q.correct.map(label).join(', ')}${q.accepted && q.accepted.length ? ` (acceptable si justifiée : ${q.accepted.map(label).join(', ')})` : ''}.`;
+    }
+    li.append(ans);
+    const ex = document.createElement('div'); ex.textContent = q.explanation; li.append(ex);
+    ol.append(li);
+  }
+  root.append(ol);
+}
+</script>
+</body>
+</html>

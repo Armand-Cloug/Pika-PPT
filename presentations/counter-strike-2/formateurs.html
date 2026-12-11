@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide d’animation — Counter-Strike 2</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+  <script src="plan.js"></script>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-head">
+    <p class="kicker">Counter-Strike 2 · De débutant à coéquipier · Document formateurs</p>
+    <h1>Guide d’animation</h1>
+    <p>Déroulé slide par slide de la formation de 45 minutes : responsable, durée, objectif, contenu à expliquer, questions, réponses attendues, corrections, transitions et éléments facultatifs.</p>
+    <nav aria-label="Liens"><a href="index.html">Ouvrir le diaporama</a><a href="dossier-pedagogique.html">Dossier pédagogique</a><a href="#repartition">Répartition</a><a href="#deroule">Déroulé</a><a href="#rappels">Rappels d’animation</a></nav>
+  </header>
+  <main class="doc-body">
+    <p class="note warn">Ce guide est séparé du diaporama pour ne pas projeter les corrections par erreur. Ce n’est pas une protection : toute personne ayant accès à la présentation peut ouvrir cette page.</p>
+
+    <h2 id="repartition">Répartition et minutage</h2>
+    <p>Répartition proposée : <b>Armand</b> 17 min (introduction, quiz diagnostique, cartes et communication, défense), <b>Ethan</b> 15 min (principes, armes et économie, stuff), <b>Maël</b> 13 min (attaque, quiz final, conclusion).</p>
+    <p class="small">Pour changer un formateur le temps d’une séance, utilisez les listes ci-dessous : le choix est mémorisé dans ce navigateur et repris par le chronomètre du diaporama (touche T). Pour une modification durable, éditez le champ <code>trainer</code> de la séquence dans <code>plan.js</code>.</p>
+    <div class="toolbar no-print"><button type="button" id="reset-trainers">Revenir à la répartition prévue</button><button type="button" onclick="window.print()">Imprimer le guide</button></div>
+    <table id="sequence-table"><thead><tr><th>Séquence</th><th>Partie</th><th>Slides</th><th>Durée</th><th>Formateur</th></tr></thead><tbody></tbody><tfoot><tr><td colspan="3">Total</td><td id="total-minutes"></td><td id="trainer-totals"></td></tr></tfoot></table>
+    <p id="plan-check" class="check"></p>
+
+    <h2 id="deroule">Déroulé slide par slide</h2>
+    <p class="small">Les durées sont indicatives. Les éléments marqués <span class="tag opt">Facultatif</span> peuvent être raccourcis en cas de retard (simulateur d’achat, lecture de carte réduite à A, B et Mid).</p>
+    <div id="guide"></div>
+
+    <h2 id="rappels">Rappels d’animation</h2>
+    <ul>
+      <li><b>Quiz en mode « Animation »</b> : le public répond à main levée. Le formateur clique la réponse majoritaire et, si possible, saisit le nombre de mains levées avec + et −. Le pourcentage de bonnes réponses est calculé à partir de ces votes. Sans votes, la réponse du groupe compte pour 100 % ou 0 %.</li>
+      <li><b>Comparaison avant / après</b> : elle porte uniquement sur les cinq questions communes au quiz diagnostique et au quiz final (C1 à C5). Saisir les votes dans les deux quiz pour obtenir une progression exploitable.</li>
+      <li><b>Données</b> : tout reste dans le navigateur de l’ordinateur de projection (localStorage). Bouton « Effacer les données locales » sur la slide 37, ou ↺ sur chaque quiz.</li>
+      <li><b>Ne pas révéler trop tôt</b> : laisser 20 à 30 secondes de réflexion. Le bouton ⏱ lance un compte à rebours indicatif, sans révéler la correction.</li>
+      <li><b>Valoriser le raisonnement</b> : une réponse fausse mais argumentée est l’occasion d’expliquer. Remercier, reformuler, corriger sans juger.</li>
+      <li><b>Piège de l’expertise</b> : définir chaque terme anglais à sa première apparition (callout, rotate, rush, trade, eco, full buy, force buy, entry, retake). Si un joueur expérimenté répond avec du jargon, le reformuler pour le groupe.</li>
+      <li><b>Cartes tactiques</b> : flèches du clavier ou glisser-déposer sur les marqueurs (slides 29 et 33). La molette et le glissement ne changent pas de slide au-dessus d’une carte ou d’un quiz.</li>
+      <li><b>Retard</b> : raccourcir la slide 16 (simulateur), la slide 25 (A, B et Mid seulement) et l’atelier 33 (révéler la solution plus tôt). Ne pas supprimer le quiz final : il conditionne la mesure des acquis.</li>
+    </ul>
+  </main>
+  <footer class="doc-foot">ENSAR · Ingénierie de formation · A. ZIREG · E. SIEGLER · M. BODIN · Enseignant : A. TEDESCO · 2026-2027</footer>
+</div>
+<script>
+/* Contenu du guide : une entrée par slide, dans l'ordre du diaporama. */
+const GUIDE = [
+  { t: 'Counter-Strike 2 (page de garde)', obj: 'Accueillir le groupe et poser le cadre.', say: 'Se présenter à trois. Annoncer le but : être capable de jouer une première partie compétitive en équipe. 45 minutes, des questions et des activités, aucune expérience requise.', ask: '—', expect: '—', fix: '—', next: '« Voici notre ordre de mission. »', opt: 'Démarrer le chronomètre (touche T, puis Démarrer).' },
+  { t: 'Sommaire', obj: 'Donner une vue globale avant les détails.', say: 'Quatre phases : découvrir le jeu, s’équiper, jouer ensemble, valider. On va du général (les règles) au particulier (Dust II, défense, attaque).', ask: '—', expect: '—', fix: '—', next: '« Première phase : découvrir. »', opt: 'Les numéros sont cliquables pour aller directement à une partie.' },
+  { t: '01 · Découvrir', obj: 'Annoncer la partie.', say: 'Trois temps : le jeu, un quiz pour savoir d’où vous partez, les règles de base.', ask: '—', expect: '—', fix: '—', next: '« Mais d’abord, de quoi parle-t-on ? »', opt: '—' },
+  { t: 'Qu’est-ce que Counter-Strike 2 ?', obj: 'Situer le jeu et casser l’idée qu’il ne s’agit que de tirer.', say: 'Jeu de tir à la première personne (FPS) développé par Valve, sorti le 27 septembre 2023, successeur de CS:GO. Deux équipes de cinq. Le jeu récompense autant la coopération que la précision.', ask: '« Qui connaît un jeu de tir en équipe ? »', expect: 'Tout exemple est valable : s’en servir pour faire le lien.', fix: 'Si quelqu’un résume CS2 à « savoir viser » : « c’est utile, mais une équipe coordonnée bat souvent cinq bons tireurs isolés ».', next: '« Mettons-nous en situation. »', opt: '—' },
+  { t: 'Votre première mission', obj: 'Installer la mise en situation et un climat bienveillant.', say: 'Vous venez de rejoindre une équipe. Quatre étapes : comprendre les règles, choisir son équipement, lire une carte, jouer collectivement. Ne pas savoir est normal.', ask: '—', expect: '—', fix: '—', next: '« Pour adapter la suite, on a besoin de savoir d’où vous partez. »', opt: '—' },
+  { t: 'Quel est votre niveau ?', obj: 'Connaître le niveau du groupe pour adapter le rythme.', say: 'Faire lever la main pour chaque niveau et saisir les nombres avec + et −. Lire l’indication d’adaptation qui s’affiche.', ask: '« Qui n’a jamais joué ? Quelques parties ? Occasionnellement ? Régulièrement ? »', expect: 'Une majorité de débutants est probable.', fix: 'Majorité de débutants : ralentir sur les règles et définir chaque terme. Quelques joueurs réguliers : les solliciter pour des exemples, sans les laisser imposer le jargon.', next: '« Cinq questions rapides, sans enjeu. »', opt: 'Le comptage est anonyme et reste dans le navigateur.' },
+  { t: 'Quiz diagnostique', obj: 'Mesurer les représentations initiales sur les cinq notions communes (C1 à C5).', say: 'Main levée, 30 secondes par question. Cliquer la réponse majoritaire, saisir les votes, révéler. Corriger en une phrase : on y reviendra pendant la formation.', ask: 'Q1 taille d’équipe · Q2 objectif des T · Q3 grenade qui masque · Q4 équipe sans argent · Q5 un adversaire vu sur A.', expect: 'Q1 : 5 · Q2 : poser et faire exploser la bombe · Q3 : smoke · Q4 : coordonner les achats · Q5 : non.', fix: 'Otages : autre mode de jeu. Flash : elle aveugle, elle ne masque pas. Un adversaire vu ne dit rien des quatre autres.', next: 'Passage de relais : « Ethan va vous expliquer comment on gagne un round. »', opt: 'Le mode « Entraînement » sert à réviser seul après la séance.' },
+  { t: 'Deux équipes, deux objectifs', obj: 'Distinguer les rôles des CT et des T (O2).', say: 'Mode compétitif, désamorçage. CT (Counter-Terrorists) : défendre deux sites, empêcher la pose, désamorcer. T (Terrorists) : attaquer un site, poser la bombe, la protéger jusqu’à l’explosion.', ask: '« Qui attaque ? Qui défend ? »', expect: 'Les T attaquent, les CT défendent.', fix: 'Les rôles s’échangent à la mi-temps : chacun joue les deux camps.', next: '« Comment gagne-t-on concrètement un round ? »', opt: '—' },
+  { t: 'Comment gagner un round ?', obj: 'Expliquer les conditions de victoire (O1).', say: 'T : tous les CT éliminés, ou la bombe explose. CT : tous les T éliminés avant la pose, temps écoulé avant la pose, ou bombe désamorcée.', ask: 'Cas particulier : « La bombe est posée et tous les T sont éliminés. Le round est-il terminé ? »', expect: 'Non : les CT doivent encore désamorcer.', fix: 'Une bombe posée explose même s’il ne reste aucun T : 40 secondes, désamorçage en 10 secondes (5 avec kit).', next: '« Un round ne se joue pas seul : voyons le rythme d’un match. »', opt: '—' },
+  { t: 'Le rythme d’une partie', obj: 'Donner la structure d’un round et d’un match (O1).', say: 'Un round : acheter, se déployer, observer, agir ensemble, résoudre. Match en 5 contre 5, changement de camp après 12 rounds, victoire à 13 rounds.', ask: '« Combien de rounds au maximum en temps réglementaire ? »', expect: '24 (12 + 12).', fix: 'À 12-12, l’issue dépend du mode (égalité ou prolongations) : ne pas entrer dans le détail.', next: '« Avant de parler matériel : quatre réflexes individuels. »', opt: '—' },
+  { t: 'Les premiers réflexes', obj: 'Donner quatre réflexes simples, sans s’attarder sur la visée.', say: 'Basculer « Viseur au sol » / « À hauteur de tête » : placer le viseur avant de voir l’adversaire. S’arrêter pour tirer. Surveiller un angle à la fois. Écouter les pas, puis annoncer.', ask: '« Pourquoi tirer en courant avec un fusil est-il moins précis ? »', expect: 'Le jeu ajoute une forte imprécision au tir en mouvement.', fix: 'Il ne s’agit pas de viser plus vite, mais de placer le viseur avant.', next: '« Ces réflexes servent à quelque chose si on est bien équipé : partie 2. »', opt: 'Bouton « Réponse » pour afficher l’explication.' },
+  { t: '02 · S’équiper', obj: 'Annoncer la partie.', say: 'Armes et économie, stuff, décisions d’achat.', ask: '—', expect: '—', fix: '—', next: '—', opt: '—' },
+  { t: 'Les familles d’armes', obj: 'Identifier les principales familles d’armes (O3).', say: 'Pistolets, pistolets-mitrailleurs, fusils d’assaut, fusils de précision, armes lourdes. Pour chacune : usage, portée et coût relatifs. Les prix affichés viennent du jeu.', ask: '« Quelle famille pour tenir une longue ligne de tir ? »', expect: 'Les fusils de précision.', fix: 'Le fusil d’assaut est le choix polyvalent de référence.', next: '« Trois armes reviennent partout. »', opt: '—' },
+  { t: 'Trois armes incontournables', obj: 'Reconnaître les armes de référence de chaque camp (O3).', say: 'AK-47 côté T, M4A4 ou M4A1-S côté CT, AWP pour les deux camps.', ask: '« Pourquoi l’AWP n’est-elle pas achetée à chaque round ? »', expect: 'Elle coûte cher : la perdre pèse sur l’économie de l’équipe.', fix: '—', next: '« Justement, parlons argent. »', opt: '—' },
+  { t: 'L’économie fait partie de la stratégie', obj: 'Comprendre la logique collective des achats (O4).', say: 'Chacun a son budget, mais on décide ensemble. On peut acheter une arme pour un coéquipier. Full buy : achat complet. Eco : dépenser peu pour mieux acheter ensuite. Force buy : acheter quand même, sans budget complet. Le cycle : résultat du round → revenus → achats → stratégie.', ask: '« Que se passe-t-il si chacun achète de son côté ? »', expect: 'L’équipe est mal équipée à des moments différents.', fix: 'Ne pas détailler les primes de victoire ou de défaite : retenir la logique.', next: '« Essayons avec un vrai budget. »', opt: '—' },
+  { t: 'Activité · Vous avez 5 000 $', obj: 'Composer un achat cohérent dans les limites du jeu (O4).', say: 'Un volontaire compose un achat côté T puis côté CT. Le simulateur bloque les dépassements, les objets de l’autre camp et les limites de grenades.', ask: '« Quel achat complet avec 5 000 $ ? »', expect: 'T : AK-47, kevlar + casque, smoke, flash (4 200 $). CT : M4A4, kevlar + casque, kit, smoke, flash (4 800 $).', fix: '4 grenades au maximum, dont 2 flashs. Molotov réservée aux T, incendiaire et kit aux CT.', next: '« À cinq, c’est plus compliqué. »', opt: 'Facultatif : passer directement à la slide 17 en cas de retard.' },
+  { t: 'Activité · Acheter en équipe', obj: 'Prendre une décision d’achat collective (O4).', say: 'J1 2 000 $, J2 1 800 $, J3 2 100 $, J4 5 000 $, J5 1 900 $. Un achat complet coûte environ 4 200 $ (T) ou 4 800 $ (CT).', ask: '« Quelle décision collective prenez-vous ? »', expect: 'B : l’équipe coordonne une eco ou un achat limité.', fix: 'Seul J4 peut s’équiper complètement. Une eco commune prépare un vrai achat au round suivant ; J4 garde son argent ou équipe un coéquipier. Le force buy reste défendable : dernier round d’une mi-temps, adversaire lui aussi pauvre, round décisif.', next: 'Partie stuff : « L’argent ne sert pas qu’aux armes. »', opt: '—' },
+  { t: 'Le stuff change vos possibilités', obj: 'Présenter l’équipement utilitaire (O5).', say: 'Kevlar (650 $), kevlar + casque (1 000 $), kit de désamorçage CT (400 $ : 5 s au lieu de 10), grenades : au plus 4 par joueur.', ask: '—', expect: '—', fix: '—', next: '« Cinq grenades, cinq effets. »', opt: '—' },
+  { t: 'Les cinq types de grenades', obj: 'Associer chaque grenade à son effet (O5).', say: 'Cliquer les onglets. Smoke : masque la vue, pas les balles. Flashbang : aveugle, y compris les alliés. HE : dégâts autour de l’explosion. Molotov (T) / incendiaire (CT) : zone de feu. Decoy : imite des tirs.', ask: '« Laquelle bloque une ligne de vision ? »', expect: 'La smoke.', fix: 'La flash ne masque rien : elle aveugle quelques instants.', next: '« Voyons comment on les combine. »', opt: 'Au clavier : flèches gauche / droite dans les onglets.' },
+  { t: 'Créer une ouverture', obj: 'Comprendre l’usage combiné smoke + flash (O5, O9).', say: 'Avancer étape par étape : situation, ligne de vision, smoke, flash, on avance ensemble.', ask: '« Que se passe-t-il si les trois traversent sans grenade ? »', expect: 'Ils sont exposés un par un à la ligne de vision du défenseur.', fix: 'La smoke cache mais ne protège pas des tirs au hasard. Une flash mal lancée aveugle sa propre équipe.', next: '« À vous de choisir. »', opt: 'Bouton « Rejouer » pour recommencer.' },
+  { t: 'Activité · Quel stuff utiliser ?', obj: 'Choisir la grenade adaptée à une situation (O5).', say: 'Quatre situations. Demander une justification avant de révéler.', ask: 'Ligne de vision dangereuse · zone gardée à prendre · adversaire derrière une caisse · adversaires regroupés.', expect: 'Smoke · flash (smoke acceptable) · Molotov (HE acceptable) · HE (Molotov acceptable).', fix: 'Valoriser le raisonnement : une autre grenade peut être juste si l’argument tient.', next: 'Passage de relais : « Armand vous emmène sur le terrain. »', opt: '—' },
+  { t: '03 · Jouer ensemble', obj: 'Annoncer la partie.', say: 'Cartes et communication, défense, attaque.', ask: '—', expect: '—', fix: '—', next: '—', opt: '—' },
+  { t: 'Une carte change les décisions', obj: 'Comprendre ce qu’est une carte de désamorçage.', say: 'Deux sites (A et B), des chemins d’accès, des zones à contrôler. Exemples : Dust II, Mirage, Inferno, Nuke, Ancient. Sélection illustrative.', ask: '—', expect: '—', fix: 'Ne pas affirmer que ce sont les cartes du moment en compétition : la liste change.', next: '« Notre carte de référence : Dust II. »', opt: '—' },
+  { t: 'Découvrir Dust II', obj: 'Repérer les zones principales de Dust II (O6).', say: 'Cliquer « Zone suivante » pour révéler une à une : Spawn T, Spawn CT, Site A, Site B, Mid, Long A, Short A, Upper Tunnels, Lower Tunnels, Mid Doors. Activer « Itinéraires » pour montrer les trois accès principaux.', ask: '« Par où les T peuvent-ils rejoindre A ? »', expect: 'Long A, ou Short A en passant par Mid.', fix: 'Orientation : A en haut à droite, B en haut à gauche, Mid au centre.', next: '« Vérifions que c’est acquis. »', opt: 'Boutons « Mettre en évidence » pour isoler une zone.' },
+  { t: 'Activité · Savez-vous lire la carte ?', obj: 'Localiser A, B, Mid et Long A sans les noms (O6).', say: 'Le groupe désigne, le formateur clique la zone proposée (ou Tab puis Entrée sur une zone numérotée).', ask: 'Où est le site A ? le site B ? Mid ? Long A ?', expect: 'A en haut à droite, B en haut à gauche, Mid au centre, Long A le grand couloir à droite.', fix: 'En cas d’erreur, montrer le repère (spawn le plus proche, forme du couloir).', next: '« Savoir où, c’est utile pour le dire aux autres. »', opt: 'Version courte : A, B et Mid seulement.' },
+  { t: 'Communiquer efficacement', obj: 'Formuler une information exploitable (O7).', say: 'Comparer les deux messages. Une bonne annonce dit où, combien, et quelle action. Vocabulaire : callout, rotate, rush, trade.', ask: 'Sur l’extrait de radar : « Formulez l’annonce. »', expect: '« Un T Long Doors, il pousse vers Long A. »', fix: 'Pas d’émotion, pas de « là-bas » : un lieu, un nombre, une action.', next: '« Défendre, c’est d’abord informer. »', opt: '—' },
+  { t: 'Défendre : contrôler l’espace', obj: 'Poser les principes défensifs (O8).', say: 'Observer, ralentir, protéger. Un défenseur utile communique, retarde, garde sa position, attend du soutien.', ask: '« Un CT seul face à trois T : que fait-il ? »', expect: 'Il annonce, retarde et recule vers le soutien.', fix: 'Survivre et informer vaut souvent mieux qu’un duel perdu.', next: '« Voici une organisation simple. »', opt: '—' },
+  { t: 'Placement CT sur Dust II', obj: 'Montrer une organisation défensive simple (O8).', say: 'Cinq étapes : spawn, cinq défenseurs (2 sur A, 1 au milieu, 2 sur B), secteurs surveillés, chemins de soutien, zones de rotation. Couches activables : noms, joueurs, vision, flèches, zones.', ask: '« Pourquoi garder un joueur au milieu ? »', expect: 'Il renseigne et peut soutenir les deux sites.', fix: 'Un exemple pour apprendre, pas la seule organisation possible.', next: '« Que faire quand ils arrivent ? »', opt: '—' },
+  { t: 'Activité · Ils arrivent sur A', obj: 'Décider d’une rotation cohérente (O8, O7).', say: 'Situation : CT1 voit au moins deux T Long A et une smoke. Le reste est inconnu (points d’interrogation). Laisser le groupe proposer, déplacer les CT pour illustrer, puis révéler.', ask: '« Que doit faire l’équipe ? »', expect: 'B : CT1 annonce, un soutien est organisé, les autres secteurs restent couverts.', fix: 'Tous vers A : B s’ouvre (feinte possible). Duel isolé : avantage numérique aux T. Abandonner B : site perdu.', next: '« Et si la bombe est déjà posée ? »', opt: '« Révéler une solution » affiche les déplacements sur la carte.' },
+  { t: 'Reprendre un site', obj: 'Comprendre la reprise coordonnée après la pose (O8).', say: 'Six étapes : bombe posée, regroupement, information, grenades, reprise coordonnée, désamorçage. 40 s avant l’explosion, 10 s pour désamorcer (5 avec kit).', ask: '« Pourquoi ne pas entrer un par un ? »', expect: 'Les T attendent en position : seul, on perd le duel.', fix: 'Une reprise n’est pas toujours possible : temps et ressources décident.', next: 'Passage de relais : « Maël passe de l’autre côté : l’attaque. »', opt: '—' },
+  { t: 'Attaquer : créer un avantage', obj: 'Poser les principes offensifs et les rôles (O9).', say: 'Choisir un objectif, créer une ouverture, se synchroniser. Rôles : Entry (entre en premier), Support (facilite l’entrée), Trade (répond si l’entry tombe), porteur de la bombe.', ask: '« Pourquoi l’entry n’entre-t-il pas seul ? »', expect: 'Il a besoin d’un trade pour que l’échange reste favorable.', fix: 'Les rôles changent selon le round : ce ne sont pas des postes fixes.', next: '« Exemple sur A. »', opt: '—' },
+  { t: 'Attaque coordonnée sur A', obj: 'Visualiser une attaque collective synchronisée (O9).', say: 'Étapes : spawn, prise de position, préparation, stuff, progression, pose, protection. Bouton « Lecture » pour enchaîner. Trois joueurs par Long, deux par Short.', ask: '« À quel moment l’équipe entre-t-elle ? »', expect: 'Quand les smokes et la flash ont coupé les lignes de vision.', fix: 'Les smokes reprennent les points d’impact des lineups officielles ; les positions sont illustratives.', next: '« À vous de construire l’attaque de B. »', opt: '—' },
+  { t: 'Activité · À vous d’attaquer B', obj: 'Proposer une attaque collective cohérente (O9). Activité principale.', say: 'Le groupe propose ; le formateur déplace les cinq T, attribue les rôles, place 2 smokes, 2 flashs, 1 Molotov, trace les trajets. Ensuite « Solution : le plan » puis « Après la pose ».', ask: 'Quel chemin ? Qui ouvre ? Qui lance quoi ? Qui porte la bombe ? Et après la pose ?', expect: 'Un chemin principal (Tunnels), des smokes sur les lignes CT (B Doors, Window), des flashs avant l’entrée, entry + trade, porteur protégé, positions croisées après la pose.', fix: 'Plusieurs plans sont valables. Critiquer « tout le monde par le même couloir sans grenade » : trop exposé.', next: '« Que retenir des deux côtés ? »', opt: 'Révéler la solution plus tôt en cas de retard.' },
+  { t: 'Deux camps, une même logique', obj: 'Synthétiser la partie 3.', say: 'CT : protéger l’espace, collecter l’information, retarder, adapter les rotations. T : conquérir l’espace, exploiter l’information, créer une ouverture, synchroniser. Au centre : économie, stuff, communication, coopération.', ask: '—', expect: '—', fix: '—', next: '« Fin du round. Vérifions ce qui est acquis. »', opt: '—' },
+  { t: '04 · Valider', obj: 'Annoncer la partie.', say: 'Quiz final, mesure de progression, conclusion.', ask: '—', expect: '—', fix: '—', next: '—', opt: '—' },
+  { t: 'Quiz final', obj: 'Mesurer les acquis (O1, O2, O4, O5, O6, O8, O9).', say: 'Huit questions, environ 30 secondes chacune. Les cinq premières reprennent le diagnostic (ordre des réponses changé). Saisir les votes pour permettre la comparaison.', ask: 'Q1 à Q5 communes · Q6 montrer A, B et Mid · Q7 bombe posée, T éliminés · Q8 deux actions pour une attaque collective.', expect: 'Q1 : 5 · Q2 : poser et faire exploser la bombe · Q3 : smoke · Q4 : coordonner les achats · Q5 : non · Q6 : zones cliquées · Q7 : désamorcer avant l’explosion · Q8 : communiquer, se synchroniser, utiliser les grenades, avancer ensemble, répartir les rôles, assurer le trade.', fix: 'Q8 : compter les réponses valides et à reprendre avec + et −.', next: '« Comparons avec le début. »', opt: '—' },
+  { t: 'Mesurer les acquis', obj: 'Rendre visible la progression et repérer les notions à consolider.', say: 'Score initial, score final, progression (sur les questions communes renseignées dans les deux quiz), objectif indicatif de 80 %. Notions acquises et à consolider par objectif.', ask: '—', expect: '—', fix: 'Préciser : réussir aujourd’hui ne prouve pas qu’on s’en souviendra, ni qu’on gagnera une partie.', next: '« Trois choses à retenir. »', opt: 'Sans saisie, la slide affiche « Résultats à renseigner pendant la formation ».' },
+  { t: 'Conclusion', obj: 'Consolider par trois messages et une reformulation.', say: '01 Jouez l’objectif. 02 Utilisez vos ressources. 03 Jouez ensemble.', ask: '« Qui peut reformuler une notion en une phrase ? »', expect: 'Toute reformulation fidèle ; remercier et compléter.', fix: '—', next: '« Merci ! »', opt: 'Proposer de refaire le quiz en mode « Entraînement » dans quelques jours pour réactiver.' },
+  { t: 'Merci !', obj: 'Clore et ouvrir aux questions.', say: 'Good luck, have fun. Remercier le groupe et l’enseignant.', ask: '« Avez-vous des questions ? »', expect: '—', fix: '—', next: '—', opt: '—' }
+];
+
+const plan = window.CS2_PLAN;
+const T = window.CS2_TRAINERS;
+const fmt = m => {
+  const s = Math.round(m * 60);
+  return s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s / 60} min`;
+};
+const clock = m => { const s = Math.round(m * 60); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function el(name, cls, text) { const n = document.createElement(name); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+
+function renderTable() {
+  const body = document.querySelector('#sequence-table tbody');
+  body.replaceChildren();
+  const totals = {};
+  plan.sequences.forEach(seq => {
+    const slides = plan.slides.map((s, i) => [s, i + 1]).filter(([s]) => s.seq === seq.id).map(([, n]) => n);
+    const tr = document.createElement('tr');
+    tr.append(el('td', '', `${seq.id}. ${seq.title}`), el('td', '', seq.part), el('td', '', `${slides[0]} à ${slides[slides.length - 1]}`), el('td', '', fmt(seq.minutes)));
+    const td = document.createElement('td');
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', `Formateur de la séquence ${seq.id}`);
+    for (const [key, t] of Object.entries(plan.trainers)) { const o = new Option(t.name, key); select.append(o); }
+    select.value = T.of(seq.id);
+    select.addEventListener('change', () => { T.set(seq.id, select.value); render(); });
+    td.append(select);
+    tr.append(td);
+    body.append(tr);
+    const who = T.of(seq.id);
+    totals[who] = (totals[who] || 0) + seq.minutes;
+  });
+  const total = plan.sequences.reduce((a, s) => a + s.minutes, 0);
+  document.getElementById('total-minutes').textContent = fmt(total);
+  document.getElementById('trainer-totals').textContent = Object.entries(plan.trainers).map(([k, t]) => `${t.short} ${fmt(totals[k] || 0)}`).join(' · ');
+  // Contrôles : 45 minutes, sommes par séquence, trois formateurs, une fiche par slide.
+  const problems = [];
+  if (total !== plan.totalMinutes) problems.push(`total de ${total} min au lieu de ${plan.totalMinutes}`);
+  plan.sequences.forEach(seq => {
+    const sum = plan.slides.filter(s => s.seq === seq.id).reduce((a, s) => a + s.minutes, 0);
+    if (Math.abs(sum - seq.minutes) > 1e-9) problems.push(`séquence ${seq.id} : slides = ${sum} min, séquence = ${seq.minutes} min`);
+  });
+  const missing = Object.keys(plan.trainers).filter(k => !totals[k]);
+  if (missing.length) problems.push(`sans séquence : ${missing.map(k => plan.trainers[k].short).join(', ')}`);
+  if (GUIDE.length !== plan.slides.length) problems.push(`${GUIDE.length} fiches pour ${plan.slides.length} slides`);
+  const check = document.getElementById('plan-check');
+  check.className = `check ${problems.length ? 'ko' : 'ok'}`;
+  check.textContent = problems.length ? `À vérifier : ${problems.join(' ; ')}.` : `Contrôle : 45 minutes exactement, durées des slides cohérentes avec les séquences, trois formateurs impliqués, ${GUIDE.length} fiches pour ${plan.slides.length} slides.${T.changed ? ' Répartition modifiée dans ce navigateur.' : ''}`;
+}
+
+function renderGuide() {
+  const root = document.getElementById('guide');
+  root.replaceChildren();
+  let start = 0;
+  plan.sequences.forEach(seq => {
+    const who = T.of(seq.id);
+    const h = el('h3', 'seq-title', `Séquence ${seq.id} · ${seq.title}`);
+    const meta = el('span', '', `${fmt(seq.minutes)} · ${plan.trainers[who].name} · partie « ${seq.part} »`);
+    h.append(' ', meta);
+    root.append(h);
+    plan.slides.forEach((s, i) => {
+      if (s.seq !== seq.id) return;
+      const g = GUIDE[i] || {};
+      const card = el('article', `slide-card ${who}`);
+      const head = document.createElement('header');
+      head.append(el('span', 'num', String(i + 1).padStart(2, '0')), el('h3', '', g.t || '—'), el('span', `tag ${who}`, plan.trainers[who].short), el('span', 'tag', `${fmt(s.minutes)} · prévu ${clock(start)} → ${clock(start + s.minutes)}`));
+      if (s.optional) head.append(el('span', 'tag opt', 'Facultatif'));
+      card.append(head);
+      const dl = document.createElement('dl');
+      [['Objectif', g.obj], ['À expliquer', g.say], ['Questions', g.ask], ['Réponses attendues', g.expect, 'expect'], ['Corrections', g.fix], ['Transition', g.next], ['Facultatif', g.opt]].forEach(([label, value, cls]) => {
+        if (!value || value === '—') return;
+        dl.append(el('dt', '', label), el('dd', cls || '', value));
+      });
+      card.append(dl);
+      root.append(card);
+      start += s.minutes;
+    });
+  });
+}
+function render() { renderTable(); renderGuide(); }
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+  document.getElementById('reset-trainers').addEventListener('click', () => { T.reset(); render(); });
+});
+</script>
+</body>
+</html>
