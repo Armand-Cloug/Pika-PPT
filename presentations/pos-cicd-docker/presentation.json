@@ -1,0 +1,8 @@
+{
+  "title": "Gestion des risques des chaînes CI/CD Docker",
+  "description": "POS S9 — État de l’art et positionnement scientifique : évaluer et hiérarchiser les risques de cybersécurité d’une chaîne CI/CD déployant des services Docker pour prioriser les protections.",
+  "category": "ENSAR",
+  "cover": "assets/cover.svg",
+  "date": "2026-12-11",
+  "visible": true
+}

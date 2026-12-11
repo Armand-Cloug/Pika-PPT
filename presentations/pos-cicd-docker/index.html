@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Projet d’Ouverture Scientifique (ENSAR, S9) — État de l’art : gestion des risques de cybersécurité des chaînes CI/CD déployant des infrastructures Docker.">
+  <title>Gestion des risques des chaînes CI/CD Docker — État de l’art</title>
+  <link rel="icon" id="favicon" href="assets/cover.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="metadata.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h10M7 12h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-hyp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7.5"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4.5-5 4-10.5 7.5"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M10 6h3a3 3 0 0 1 3 3v6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 12.5l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-user-minus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 11h6"/></symbol>
+  <symbol id="i-barrier" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="6" rx="1"/><path d="M6 13v8M18 13v8M7 7l5 6M13 7l5 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14.2 7.5 22l4.5-2.5 4.5 2.5-1.5-7.8"/><path d="M9.5 9l1.8 1.8L14.8 7.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 8h16M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14l2 2 4-4"/></symbol>
+</defs></svg>
+
+<main id="stage" aria-label="Gestion des risques de cybersécurité des chaînes CI/CD déployant des infrastructures Docker — état de l’art" aria-roledescription="diaporama"
+      data-deck-title="POS · CI/CD &amp; Docker">
+  <header class="topbar">
+    <a class="brand" href="#1" aria-label="Retour à la page de garde">CI/CD &amp; Docker<span>POS · ÉTAT DE L’ART</span></a>
+    <div class="chapters" aria-label="Chapitres"><button data-go="2">Contexte</button><button data-go="4">État de l’art</button><button data-go="9">Positionnement</button><button data-go="12">Conclusion</button><button data-go="13">Références</button></div>
+    <span class="edition"><span data-meta="schoolShort">ENSAR</span> · <span data-meta="semester">S9</span> · <span data-meta="academicYear">2026-2027</span></span>
+  </header>
+
+  <div id="slides">
+
+    <!-- 01 · Page de garde — 0:15 -->
+    <section class="slide cover is-active" data-title="Page de garde" data-chapter="Introduction" data-time="15">
+      <div class="content">
+        <p class="eyebrow reveal" data-meta="presentationType">Projet d’Ouverture Scientifique – État de l’art</p>
+        <h1 class="reveal">Gestion des risques de cybersécurité <em>des chaînes CI/CD</em> déployant des infrastructures Docker</h1>
+        <p class="lead reveal">État de l’art et positionnement scientifique</p>
+        <dl class="identity reveal">
+          <div><dt>Auteur</dt><dd data-meta="author">Armand ZIREG</dd></div>
+          <div><dt>Formation</dt><dd><span data-meta="school">ENSAR – Université de Poitiers</span><br><span data-meta="program">3e année – Gestion des risques</span></dd></div>
+          <div><dt>Sous la direction de</dt><dd data-meta="tutor">Marc Parenthoën</dd></div>
+          <div><dt>Date</dt><dd data-meta="date">Janvier 2027</dd></div>
+        </dl>
+        <p class="cover-meta reveal"><span data-meta="course">Projet SSI</span> · Semestre <span data-meta="semester">S9</span> · Année universitaire <span data-meta="academicYear">2026-2027</span></p>
+      </div>
+      <svg class="cover-art reveal" viewBox="0 0 440 660" role="img" aria-label="Schéma : le code source traverse la chaîne CI/CD, devient une image Docker, passe par un registre puis est déployé sur l’infrastructure Docker. Deux frontières de confiance sont franchies.">
+        <defs><marker id="ca-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ca-head" d="M1 1l8 4-8 4z"/></marker></defs>
+        <g class="ca-boundary"><path d="M8 114H432"/><path d="M8 522H432"/><text x="10" y="106">frontière de confiance</text><text x="10" y="514">frontière de confiance</text></g>
+        <g class="ca-links"><path d="M220 84v54" marker-end="url(#ca-head)"/><path d="M220 220v54" marker-end="url(#ca-head)"/><path d="M220 356v54" marker-end="url(#ca-head)"/><path d="M220 492v54" marker-end="url(#ca-head)"/></g>
+        <g class="ca-flow"><path d="M220 84v54M220 220v54M220 356v54M220 492v54"/></g>
+        <g class="ca-node"><rect x="60" y="8" width="320" height="76" rx="16"/><use href="#i-git" x="84" y="30" width="32" height="32"/><text x="134" y="54">Code source</text></g>
+        <g class="ca-node ca-ci"><rect x="60" y="144" width="320" height="76" rx="16"/><use href="#i-flow" x="84" y="166" width="32" height="32"/><text x="134" y="190">Pipeline CI/CD</text></g>
+        <g class="ca-node"><rect x="60" y="280" width="320" height="76" rx="16"/><use href="#i-layers" x="84" y="302" width="32" height="32"/><text x="134" y="326">Image Docker</text></g>
+        <g class="ca-node"><rect x="60" y="416" width="320" height="76" rx="16"/><use href="#i-box" x="84" y="438" width="32" height="32"/><text x="134" y="462">Registre</text></g>
+        <g class="ca-node ca-prod"><rect x="60" y="552" width="320" height="96" rx="16"/><use href="#i-server" x="84" y="574" width="32" height="32"/><text x="134" y="598">Infrastructure Docker</text><rect class="ca-ctr" x="134" y="614" width="40" height="18" rx="4"/><rect class="ca-ctr" x="182" y="614" width="40" height="18" rx="4"/><rect class="ca-ctr" x="230" y="614" width="40" height="18" rx="4"/></g>
+      </svg>
+      <aside class="notes">
+        <p>Bonjour, je vais vous présenter l’état de l’art de mon projet d’ouverture scientifique consacré à la gestion des risques de cybersécurité des chaînes CI/CD déployant des infrastructures Docker.</p>
+      </aside>
+    </section>
+
+    <!-- 02 · Contexte : un actif critique — 0:45 -->
+    <section class="slide" data-title="Un actif critique" data-chapter="Contexte" data-time="45">
+      <div class="content">
+        <p class="eyebrow reveal">CONTEXTE ET ENJEUX</p>
+        <h2 class="reveal">Un outil d’automatisation <em>qui devient un actif critique</em></h2>
+        <p class="lead reveal">L’automatisation des déploiements concentre des capacités et des privilèges sensibles.</p>
+        <div class="balance reveal">
+          <section class="bal-col bal-plus" aria-labelledby="bal-plus-title">
+            <h3 id="bal-plus-title">Bénéfices opérationnels</h3>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Rapidité de livraison</li>
+              <li><svg aria-hidden="true"><use href="#i-copy"/></svg>Reproductibilité des déploiements</li>
+              <li><svg aria-hidden="true"><use href="#i-user-minus"/></svg>Réduction des interventions manuelles</li>
+            </ul>
+          </section>
+          <div class="bal-core" aria-hidden="true">
+            <span class="bal-wire"></span>
+            <div class="bal-node"><svg><use href="#i-flow"/></svg><b>Chaîne CI/CD</b><small>code → image → production</small></div>
+            <span class="bal-wire"></span>
+          </div>
+          <section class="bal-col bal-risk" aria-labelledby="bal-risk-title">
+            <h3 id="bal-risk-title">Facteurs de risque</h3>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#i-code"/></svg>Accès au code et aux dépendances</li>
+              <li><svg aria-hidden="true"><use href="#i-key"/></svg>Manipulation de secrets et d’identités techniques</li>
+              <li><svg aria-hidden="true"><use href="#i-server"/></svg>Accès aux infrastructures de production</li>
+            </ul>
+          </section>
+        </div>
+        <p class="keyline k-line-lit reveal"><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><span>La compromission d’une chaîne CI/CD peut se propager jusqu’aux systèmes qu’elle déploie. <span class="cite">[3]&#8239;[4]&#8239;[5]</span></span></p>
+        <p class="refs-line reveal"><b>Réf.</b><span>[3] Koishybayev et al., 2022</span><span>[4] Pan et al., 2024</span><span>[5] Zmuda et al., 2025</span></p>
+      </div>
+      <aside class="notes">
+        <p>Dans le cadre de mes activités professionnelles et personnelles, j’utilise régulièrement Docker et des chaînes de déploiement automatisées. Ces mécanismes permettent d’accélérer et de fiabiliser les mises en production.</p>
+        <p>En contrepartie, ils concentrent des accès particulièrement sensibles. Un pipeline n’est donc pas uniquement un outil de développement&nbsp;: il devient un actif critique du système d’information, capable d’agir directement sur les infrastructures.</p>
+      </aside>
+    </section>
+
+    <!-- 03 · Périmètre de l’étude — 0:50 -->
+    <section class="slide" data-title="Périmètre de l’étude" data-chapter="Contexte" data-time="50">
+      <div class="content">
+        <p class="eyebrow reveal">PÉRIMÈTRE DE L’ÉTUDE</p>
+        <h2 class="reveal">Du dépôt de code <em>à l’infrastructure Docker</em></h2>
+        <div class="chain-map reveal" role="group" aria-label="Chaîne étudiée, de gauche à droite, avec les surfaces de risque de chaque composant">
+          <svg class="propagation" viewBox="0 0 1392 350" aria-hidden="true">
+            <defs><marker id="pg-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pg-head" d="M1 1l8 4-8 4z"/></marker></defs>
+            <g class="pg-bound"><path d="M217 92V346"/><path d="M935 92V346"/><path d="M1174 92V346"/></g>
+            <g class="pg-arcs">
+              <path d="M98 86C98 20 576 20 576 84" marker-end="url(#pg-head)"/>
+              <path d="M600 86C600 14 1055 14 1055 84" marker-end="url(#pg-head)"/>
+              <path d="M1079 86C1079 40 1294 40 1294 84" marker-end="url(#pg-head)"/>
+            </g>
+            <g class="pg-steps">
+              <circle cx="337" cy="37" r="16"/><text x="337" y="43">1</text>
+              <circle cx="828" cy="33" r="16"/><text x="828" y="39">2</text>
+              <circle cx="1187" cy="51" r="16"/><text x="1187" y="57">3</text>
+            </g>
+          </svg>
+          <ol class="chain">
+            <li class="node n1"><svg aria-hidden="true"><use href="#i-git"/></svg><b>Dépôt Git</b></li>
+            <li class="node n2"><svg aria-hidden="true"><use href="#i-flow"/></svg><b>Pipeline CI/CD</b></li>
+            <li class="node n3"><svg aria-hidden="true"><use href="#i-cpu"/></svg><b>Runner</b></li>
+            <li class="node n4"><svg aria-hidden="true"><use href="#i-layers"/></svg><b>Construction de l’image Docker</b></li>
+            <li class="node n5"><svg aria-hidden="true"><use href="#i-box"/></svg><b>Registre d’images</b></li>
+            <li class="node n6"><svg aria-hidden="true"><use href="#i-server"/></svg><b>Infrastructure Docker</b></li>
+          </ol>
+          <div class="surfaces">
+            <ul class="sf s1" aria-label="Surfaces de risque du dépôt Git"><li>Code source</li><li>Permissions</li><li>Dépendances externes</li></ul>
+            <ul class="sf s2" aria-label="Surfaces de risque du pipeline et du runner"><li>Scripts</li><li>Secrets</li><li>Privilèges d’exécution</li></ul>
+            <ul class="sf s3" aria-label="Surfaces de risque de l’image Docker"><li>Vulnérabilités</li><li>Dépendances</li><li>Intégrité</li></ul>
+            <ul class="sf s4" aria-label="Surfaces de risque du registre"><li>Authentification</li><li>Intégrité des artefacts</li></ul>
+            <ul class="sf s5" aria-label="Surfaces de risque de l’infrastructure"><li>Droits de déploiement</li><li>Isolation</li><li>Accès à l’hôte</li></ul>
+          </div>
+        </div>
+        <div class="map-legend reveal">
+          <span class="kind k-ill"><svg aria-hidden="true"><use href="#i-route"/></svg>Illustration conceptuelle</span>
+          <span class="lg-arc">Exemple non expérimental&nbsp;: <b>1</b> dépendance piégée exécutée sur le runner · <b>2</b> secret ou image détournés · <b>3</b> déploiement sur l’hôte</span>
+          <span class="lg-bound">Frontière de confiance</span>
+        </div>
+        <p class="keyline k-line-ana reveal"><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span><span>La sécurité doit être évaluée à l’échelle de la chaîne complète.</span></p>
+        <p class="refs-line reveal"><b>Réf.</b><span>[3] Koishybayev et al., 2022</span><span>[5] Zmuda et al., 2025</span><span>[6] NIST SP 800-190, 2017</span><span>[7] Wong et al., 2023</span></p>
+      </div>
+      <aside class="notes">
+        <p>Mon périmètre couvre le cheminement du code jusqu’à l’exécution du service conteneurisé. Il comprend les runners, les secrets, les images, les registres et les permissions de déploiement.</p>
+        <p>L’intérêt est de ne pas considérer chaque composant indépendamment, mais d’étudier les interactions et les chemins de compromission qui peuvent se créer entre eux.</p>
+        <p><i>Repère&nbsp;: les flèches orange sont un exemple conceptuel, pas un résultat expérimental.</i></p>
+      </aside>
+    </section>
+
+    <!-- 04 · Constitution du corpus — 0:45 -->
+    <section class="slide" data-title="Constitution du corpus" data-chapter="État de l’art" data-time="45">
+      <div class="content">
+        <p class="eyebrow reveal">MÉTHODE · REVUE NARRATIVE CIBLÉE</p>
+        <h2 class="reveal">Un corpus ciblé, <em>confronté aux sources originales</em></h2>
+        <ol class="steps reveal" aria-label="Démarche bibliographique">
+          <li><span>1</span>Repérage exploratoire assisté par IA</li>
+          <li><span>2</span>Vérification des références originales</li>
+          <li><span>3</span>Lecture des publications</li>
+          <li><span>4</span>Classement thématique</li>
+          <li><span>5</span>Analyse critique</li>
+        </ol>
+        <div class="corpus-grid reveal">
+          <section class="cg-col" aria-labelledby="cg-themes">
+            <h3 id="cg-themes">Thématiques de recherche</h3>
+            <ul class="chips" lang="en">
+              <li>CI/CD Security</li><li>Container Security</li><li>Software Supply Chain Security</li><li>Cybersecurity Risk Assessment</li><li>Threat Modeling</li>
+            </ul>
+          </section>
+          <section class="cg-col cg-count" aria-labelledby="cg-corpus">
+            <h3 id="cg-corpus">Corpus initial</h3>
+            <p class="count"><strong>10</strong><span>références</span></p>
+            <div class="units">
+              <div class="unit-group"><span class="u-row" aria-hidden="true"><i class="u u-sci"></i><i class="u u-sci"></i><i class="u u-sci"></i><i class="u u-sci"></i><i class="u u-sci"></i><i class="u u-sci"></i></span><small><b>6</b> publications scientifiques</small></div>
+              <div class="unit-group"><span class="u-row" aria-hidden="true"><i class="u u-inst"></i><i class="u u-inst"></i><i class="u u-inst"></i></span><small><b>3</b> guides ou cadres institutionnels</small></div>
+              <div class="unit-group"><span class="u-row" aria-hidden="true"><i class="u u-com"></i></span><small><b>1</b> référentiel technique communautaire</small></div>
+            </div>
+            <p class="plus-one"><span class="u u-add" aria-hidden="true"></span><span><b>+1</b> complément récent&nbsp;: NIST SP 800-204D</span></p>
+          </section>
+          <section class="cg-col" aria-labelledby="cg-axes">
+            <h3 id="cg-axes">Quatre axes d’analyse</h3>
+            <ol class="axes">
+              <li><span>1</span>Évaluation des risques</li>
+              <li><span>2</span>Sécurité des chaînes CI/CD</li>
+              <li><span>3</span>Sécurité des conteneurs</li>
+              <li><span>4</span>Mécanismes de protection</li>
+            </ol>
+          </section>
+        </div>
+        <div class="criteria reveal">
+          <b>Critères de pertinence</b>
+          <ul><li>Lien avec la problématique</li><li>Crédibilité et traçabilité</li><li>Méthode et résultats exploitables</li><li>Applicabilité CI/CD et Docker</li><li>Limites et transférabilité</li></ul>
+        </div>
+        <p class="caveat reveal"><svg aria-hidden="true"><use href="#i-alert"/></svg>Revue narrative ciblée, et non revue systématique de type PRISMA.</p>
+      </div>
+      <aside class="notes">
+        <p>J’ai constitué un corpus exploratoire de dix références, associant des publications scientifiques et des cadres institutionnels. Le repérage initial a été assisté par une intelligence artificielle, puis les références ont été confrontées aux documents originaux.</p>
+        <p>J’ai structuré leur analyse en quatre axes complémentaires&nbsp;: l’évaluation des risques, la sécurité des pipelines, la sécurité des conteneurs et les mécanismes de protection.</p>
+      </aside>
+    </section>
+
+    <!-- 05 · Axe 1 — 0:55 -->
+    <section class="slide" data-title="Axe 1 · Évaluer les risques" data-chapter="État de l’art" data-time="55">
+      <div class="content">
+        <p class="eyebrow reveal">AXE 1 · ÉVALUER ET HIÉRARCHISER LES RISQUES</p>
+        <h2 class="reveal">Deux cadres de référence <em>complémentaires</em></h2>
+        <table class="frames reveal">
+          <caption class="sr-only">Comparaison d’EBIOS Risk Manager et du NIST SP 800-30 Rev.1</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Dimension</span></th><th scope="col">EBIOS Risk Manager<small>ANSSI <span class="cite">[1]</span></small></th><th scope="col">NIST SP 800-30 Rev.1<small>NIST <span class="cite">[2]</span></small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Point d’entrée</th><td>Approche par événements redoutés et scénarios</td><td>Identification des menaces</td></tr>
+            <tr><th scope="row">Analyse</th><td>Prise en compte de l’écosystème</td><td>Identification des vulnérabilités</td></tr>
+            <tr><th scope="row">Cotation</th><td>Gravité et vraisemblance</td><td>Probabilité et impacts</td></tr>
+            <tr><th scope="row">Apport propre</th><td>Traitement des risques</td><td>Prise en compte des incertitudes</td></tr>
+          </tbody>
+        </table>
+        <div class="pair reveal">
+          <section class="use-card">
+            <h3><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span>Apport pour le POS</h3>
+            <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg>Structurer les scénarios de compromission</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Définir des critères de cotation</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Hiérarchiser les risques</li></ul>
+          </section>
+          <section class="limit-card">
+            <h3><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span>Limite pour le sujet étudié</h3>
+            <p>Ces cadres généralistes nécessitent une adaptation aux actifs, privilèges et flux d’une chaîne CI/CD Docker.</p>
+          </section>
+        </div>
+        <p class="refs-line reveal"><b>Réf.</b><span>[1] ANSSI, EBIOS Risk Manager, v1.5</span><span>[2] NIST SP 800-30 Rev.1, 2012</span></p>
+      </div>
+      <aside class="notes">
+        <p>Pour aborder le sujet sous l’angle de la gestion des risques, je m’appuie sur EBIOS Risk Manager et sur le NIST SP 800-30. Ces deux références proposent des approches structurées d’évaluation du risque.</p>
+        <p>EBIOS met notamment l’accent sur les scénarios et les événements redoutés, tandis que le NIST formalise les facteurs de risque et les incertitudes.</p>
+        <p>Mon objectif n’est pas de remplacer ces méthodes, mais d’en adapter les principes au contexte particulier des chaînes CI/CD.</p>
+      </aside>
+    </section>
+
+    <!-- 06 · Axe 2 — 1:10 -->
+    <section class="slide" data-title="Axe 2 · Surface d’attaque CI/CD" data-chapter="État de l’art" data-time="70">
+      <div class="content">
+        <p class="eyebrow reveal">AXE 2 · SÉCURITÉ DES CHAÎNES CI/CD</p>
+        <h2 class="reveal">Les chaînes CI/CD constituent <em>une surface d’attaque</em></h2>
+        <p class="lead reveal">Des risques liés aux privilèges et aux dépendances.</p>
+        <div class="studies reveal">
+          <section class="study study-main">
+            <header><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><b>Koishybayev et al., 2022</b><span class="cite">[3]</span></header>
+            <p class="context"><b>447&#8239;238</b> workflows analysés dans <b>213&#8239;854</b> dépôts GitHub</p>
+            <div class="stats">
+              <div class="stat"><strong>99,8&nbsp;%</strong><span>des workflows étudiés disposaient de permissions excessives</span><small>Population&nbsp;: 447&#8239;238 workflows</small></div>
+              <div class="stat"><strong>99,7&nbsp;%</strong><span>des dépôts étudiés exécutaient au moins une action développée par un tiers</span><small>Population&nbsp;: 213&#8239;854 dépôts</small></div>
+            </div>
+          </section>
+          <section class="study">
+            <header><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><b>Pan et al., 2024</b><span class="cite">[4]</span></header>
+            <p class="context"><b>Plus de 320&#8239;000</b> dépôts GitHub étudiés</p>
+            <ul class="study-list">
+              <li>Analyse des scripts, opérations sensibles et secrets</li>
+              <li>Surfaces d’attaque validées par cinq études de cas</li>
+            </ul>
+          </section>
+        </div>
+        <div class="pair pair-bottom reveal">
+          <section class="use-card">
+            <h3><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span>Synthèse</h3>
+            <ul><li><svg aria-hidden="true"><use href="#i-arrow"/></svg>Les dépendances externes étendent la surface de confiance</li><li><svg aria-hidden="true"><use href="#i-arrow"/></svg>Les privilèges amplifient les conséquences possibles d’une compromission</li></ul>
+          </section>
+          <section class="limit-card">
+            <h3><svg aria-hidden="true"><use href="#i-alert"/></svg>Limite</h3>
+            <p>Travaux centrés sur GitHub et sur des données historiques&nbsp;: pas une mesure de la fréquence actuelle des mauvaises configurations sur toutes les plateformes CI/CD.</p>
+          </section>
+        </div>
+        <p class="refs-line reveal"><b>Réf.</b><span>[3] Koishybayev et al., USENIX Security 2022</span><span>[4] Pan et al., IEEE TDSC 2024</span></p>
+      </div>
+      <aside class="notes">
+        <p>Les travaux de Koishybayev montrent que le problème ne se limite pas aux vulnérabilités du code applicatif. Dans leur corpus, près de 100&nbsp;% des workflows disposaient de permissions excessives, et presque tous les dépôts utilisaient du code tiers.</p>
+        <p>Pan et ses coauteurs complètent cette analyse en étudiant les relations entre scripts, secrets et opérations sensibles. Ces résultats illustrent l’importance des privilèges et des dépendances dans la construction des scénarios de compromission.</p>
+        <p>Il faut toutefois garder à l’esprit que ces observations concernent des échantillons GitHub historiques et ne peuvent pas être généralisées directement à toutes les plateformes actuelles.</p>
+        <p><i>Si le jury demande&nbsp;: «&nbsp;permissions excessives&nbsp;» = accès en lecture-écriture au dépôt au lieu de la lecture seule. Pan et al.&nbsp;: 324&#8239;672 dépôts exactement, cinq attaques démontrées en environnement isolé.</i></p>
+      </aside>
+    </section>
+
+    <!-- 07 · Axe 3 — 1:05 -->
+    <section class="slide" data-title="Axe 3 · Contextualiser les vulnérabilités" data-chapter="État de l’art" data-time="65">
+      <div class="content">
+        <p class="eyebrow reveal">AXE 3 · SÉCURITÉ DES CONTENEURS DOCKER</p>
+        <h2 class="reveal">Vulnérabilité détectée <em>ne signifie pas risque élevé</em></h2>
+        <div class="container-grid reveal">
+          <ul class="ref-cards">
+            <li><header><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><b>NIST SP 800-190</b><span class="cite">[6]</span></header><p>Cartographie des risques&nbsp;: images, registres, orchestrateurs, conteneurs et hôtes</p></li>
+            <li><header><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><b>Wong et al., 2023</b><span class="cite">[7]</span></header><p>Modélisation STRIDE des composants et flux de l’écosystème&nbsp;; limites des protections existantes</p></li>
+            <li><header><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><b>Mills et al., 2023</b><span class="cite">[8]</span></header><p><b>380</b> images Docker · <b>3</b> périodes, de juillet 2022 à janvier 2023&nbsp;; vulnérabilités rapportées comparées à leur contexte d’exploitation</p></li>
+          </ul>
+          <figure class="funnel" aria-labelledby="funnel-cap">
+            <ol>
+              <li class="f1"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Vulnérabilités détectées</span></li>
+              <li class="f2"><svg aria-hidden="true"><use href="#i-filter"/></svg><span>Conditions d’exploitation</span></li>
+              <li class="f3"><svg aria-hidden="true"><use href="#i-filter"/></svg><span>Exploits disponibles</span></li>
+              <li class="f4"><span class="f-res"><strong>&lt;&nbsp;1&nbsp;%</strong><span>des vulnérabilités recensées répondaient aux critères de risque réel élevé retenus par les auteurs, pour chaque période étudiée <span class="cite">[8]</span></span></span></li>
+            </ol>
+            <figcaption id="funnel-cap">Filtrage conceptuel d’après [8]&nbsp;: largeurs non proportionnelles, aucun effectif intermédiaire.</figcaption>
+          </figure>
+        </div>
+        <div class="pair pair-bottom reveal">
+          <p class="keyline k-line-ana"><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span><span>Le nombre brut de CVE ne suffit pas à caractériser le risque opérationnel.</span></p>
+          <section class="limit-card">
+            <h3><svg aria-hidden="true"><use href="#i-alert"/></svg>Limite</h3>
+            <p>Résultat propre aux images, outils et critères de l’étude&nbsp;: les autres vulnérabilités ne peuvent pas pour autant être ignorées.</p>
+          </section>
+        </div>
+        <p class="refs-line reveal"><b>Réf.</b><span>[6] Souppaya et al., NIST SP 800-190, 2017</span><span>[7] Wong et al., 2023</span><span>[8] Mills et al., 2023</span></p>
+      </div>
+      <aside class="notes">
+        <p>La sécurité des conteneurs est notamment étudiée par le NIST et par Wong et ses coauteurs, qui proposent une modélisation des menaces fondée sur STRIDE.</p>
+        <p>L’étude de Mills apporte une dimension quantitative particulièrement intéressante. Sur 380 images étudiées, moins de 1&nbsp;% des vulnérabilités recensées correspondaient aux critères de risque élevé définis par les auteurs, lorsqu’ils prenaient notamment en compte les conditions d’exploitation.</p>
+        <p>Ce résultat souligne la nécessité de contextualiser les vulnérabilités. Il ne faut donc pas confondre un résultat de scanner avec une évaluation complète des risques.</p>
+        <p><i>Si le jury demande&nbsp;: les critères de Mills et al. combinent le vecteur d’attaque et la disponibilité d’un exploit public.</i></p>
+      </aside>
+    </section>
+
+    <!-- 08 · Axe 4 — 0:55 -->
+    <section class="slide" data-title="Axe 4 · Protections partielles" data-chapter="État de l’art" data-time="55">
+      <div class="content">
+        <p class="eyebrow reveal">AXE 4 · MÉCANISMES DE PROTECTION</p>
+        <h2 class="reveal">Des protections nécessaires <em>mais partielles</em></h2>
+        <ul class="families reveal">
+          <li><h3><svg aria-hidden="true"><use href="#i-barrier"/></svg>Prévention</h3><ul><li>Moindre privilège</li><li>Gestion des secrets</li><li>Isolation des runners</li></ul><p class="fam-refs"><span class="cite">[9]&#8239;[11]</span></p></li>
+          <li><h3><svg aria-hidden="true"><use href="#i-eye"/></svg>Détection</h3><ul><li>Analyse du code</li><li>Analyse des dépendances et images</li><li>Surveillance et journalisation</li></ul><p class="fam-refs"><span class="cite">[9]&#8239;[11]</span></p></li>
+          <li><h3><svg aria-hidden="true"><use href="#i-seal"/></svg>Intégrité</h3><ul><li>Signature des artefacts</li><li>Attestations de provenance</li><li>Vérification de la chaîne logicielle</li></ul><p class="fam-refs"><span class="cite">[9]&#8239;[10]&#8239;[11]</span></p></li>
+        </ul>
+        <div class="sok-row reveal">
+          <section class="sok">
+            <header><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span><b>Zmuda et al., 2025</b><span class="cite">[5]</span></header>
+            <div class="sok-body">
+              <div class="sok-units" role="img" aria-label="Sept scénarios d’attaque : cinq non contrés, deux contrés">
+                <i class="su su-ko"><svg aria-hidden="true"><use href="#i-x"/></svg></i><i class="su su-ko"><svg aria-hidden="true"><use href="#i-x"/></svg></i><i class="su su-ko"><svg aria-hidden="true"><use href="#i-x"/></svg></i><i class="su su-ko"><svg aria-hidden="true"><use href="#i-x"/></svg></i><i class="su su-ko"><svg aria-hidden="true"><use href="#i-x"/></svg></i><i class="su su-ok"><svg aria-hidden="true"><use href="#i-check"/></svg></i><i class="su su-ok"><svg aria-hidden="true"><use href="#i-check"/></svg></i>
+              </div>
+              <p class="sok-text"><strong>5 scénarios d’attaque sur 7</strong> n’ont pas été contrés par les outils de défense évalués.</p>
+            </div>
+            <p class="sok-legend"><span class="lg-ko">Non contré (5)</span><span class="lg-ok">Contré (2)</span><span>Scénarios et outils de cette étude uniquement&nbsp;: pas un taux général d’échec des solutions CI/CD.</span></p>
+          </section>
+          <p class="keyline k-line-ana"><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span><span>Aucun contrôle isolé ne constitue une couverture complète des risques de la chaîne.</span></p>
+        </div>
+        <p class="refs-line reveal"><b>Réf.</b><span>[5] Zmuda et al., SecDev 2025</span><span>[9] OWASP CI/CD Security Cheat Sheet</span><span>[10] in-toto, Torres-Arias et al., 2019</span><span>[11] NIST SP 800-204D, 2024</span></p>
+      </div>
+      <aside class="notes">
+        <p>De nombreuses protections sont documentées, notamment par OWASP et les travaux sur in-toto. Elles couvrent différents objectifs&nbsp;: prévenir les compromissions, détecter les vulnérabilités et garantir l’intégrité de la chaîne logicielle.</p>
+        <p>Mais l’étude de Zmuda montre aussi les limites des outils évalués&nbsp;: cinq des sept scénarios d’attaque construits par les auteurs n’ont pas été contrés.</p>
+        <p>Il apparaît donc nécessaire de raisonner en termes de complémentarité et de couverture des protections plutôt qu’en termes d’outil unique.</p>
+        <p><i>Formulation originale&nbsp;: les outils «&nbsp;fail to mitigate 5 out of the 7 evaluation attacks&nbsp;» construites par les auteurs.</i></p>
+      </aside>
+    </section>
+
+    <!-- 09 · Synthèse critique et verrous — 1:05 -->
+    <section class="slide" data-title="Synthèse critique et verrous" data-chapter="Positionnement" data-time="65">
+      <div class="content">
+        <p class="eyebrow reveal">SYNTHÈSE CRITIQUE DU CORPUS</p>
+        <h2 class="reveal">Des apports complémentaires, <em>trois verrous</em></h2>
+        <table class="matrix reveal">
+          <caption class="sr-only">Matrice de synthèse : apports des travaux et limites pour la problématique, par axe de recherche</caption>
+          <thead><tr>
+            <th scope="col">Axe de recherche</th>
+            <th scope="col"><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span>Apports des travaux</th>
+            <th scope="col"><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span>Limites pour notre problématique</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row"><span>1</span>Évaluation des risques <span class="cite">[1]&#8239;[2]</span></th><td>Méthodes structurées de cotation</td><td>Besoin d’adaptation aux dépendances techniques du pipeline</td></tr>
+            <tr><th scope="row"><span>2</span>Sécurité CI/CD <span class="cite">[3]&#8239;[4]&#8239;[5]</span></th><td>Identification des menaces et mauvaises configurations</td><td>Transférabilité entre plateformes et prise en compte du contexte de déploiement</td></tr>
+            <tr><th scope="row"><span>3</span>Sécurité Docker <span class="cite">[6]&#8239;[7]&#8239;[8]</span></th><td>Analyse des vulnérabilités et menaces des conteneurs</td><td>Analyse qui ne couvre pas nécessairement l’ensemble du chemin de déploiement</td></tr>
+            <tr><th scope="row"><span>4</span>Mécanismes de protection <span class="cite">[9]&#8239;[10]&#8239;[11]</span></th><td>Protections techniques et garanties d’intégrité</td><td>Couverture partielle et nécessité d’arbitrer leur mise en œuvre</td></tr>
+          </tbody>
+        </table>
+        <div class="locks reveal">
+          <p class="locks-label"><svg aria-hidden="true"><use href="#i-down"/></svg>Verrous identifiés</p>
+          <ol>
+            <li><span class="lock-id">V1</span><div><b>Évaluation transversale</b><small>Relier les risques du pipeline aux conséquences sur l’infrastructure Docker</small></div></li>
+            <li><span class="lock-id">V2</span><div><b>Contextualisation</b><small>Distinguer la présence d’une vulnérabilité du risque qu’elle représente réellement</small></div></li>
+            <li class="lock-key"><span class="lock-id">V3</span><div><b>Priorisation opérationnelle</b><small>Articuler réduction du risque, couverture des scénarios et effort de mise en œuvre</small></div><em>Point de convergence</em></li>
+          </ol>
+        </div>
+        <p class="caveat reveal"><svg aria-hidden="true"><use href="#i-alert"/></svg>Synthèse critique du corpus étudié, et non démonstration exhaustive de l’absence de solutions dans la littérature.</p>
+      </div>
+      <aside class="notes">
+        <p>En croisant ces quatre axes, je constate que les travaux existants apportent des connaissances complémentaires, mais avec des périmètres et des objectifs différents.</p>
+        <p>Les méthodes de gestion des risques fournissent un cadre général, les travaux CI/CD décrivent les surfaces d’attaque et les études Docker contextualisent les vulnérabilités. Les protections répondent quant à elles à des scénarios particuliers.</p>
+        <p>L’enjeu que je retiens est donc de relier ces approches pour établir une priorisation cohérente des mesures à mettre en œuvre.</p>
+      </aside>
+    </section>
+
+    <!-- 10 · Problématique et hypothèses — 0:50 -->
+    <section class="slide" data-title="Problématique et hypothèses" data-chapter="Positionnement" data-time="50">
+      <div class="content">
+        <p class="eyebrow reveal">PROBLÉMATIQUE ET HYPOTHÈSES DE RECHERCHE</p>
+        <h2 class="question reveal">Comment évaluer et hiérarchiser les risques de cybersécurité d’une chaîne CI/CD déployant des services Docker, <em>afin de prioriser les mesures de protection de l’infrastructure&nbsp;?</em></h2>
+        <ol class="hypotheses reveal">
+          <li><header><span class="h-id">H1</span><span class="kind k-hyp"><svg aria-hidden="true"><use href="#i-hyp"/></svg>Hypothèse</span></header><b>Approche systémique</b><p>La prise en compte des privilèges, dépendances et chemins de compromission modifie la hiérarchisation des risques par rapport à une analyse des vulnérabilités isolées.</p></li>
+          <li><header><span class="h-id">H2</span><span class="kind k-hyp"><svg aria-hidden="true"><use href="#i-hyp"/></svg>Hypothèse</span></header><b>Complémentarité</b><p>La combinaison de protections complémentaires couvre davantage de scénarios de risque qu’une protection isolée.</p></li>
+          <li><header><span class="h-id">H3</span><span class="kind k-hyp"><svg aria-hidden="true"><use href="#i-hyp"/></svg>Hypothèse</span></header><b>Priorisation opérationnelle</b><p>Une sélection des protections tenant compte de la réduction du risque et de leur coût opérationnel permet d’obtenir un compromis sécurité/praticité plus favorable.</p></li>
+        </ol>
+        <p class="status-line reveal"><svg aria-hidden="true"><use href="#i-flask"/></svg><b>Hypothèses à évaluer au semestre 10.</b><span>Provisoires&nbsp;: aucune n’est validée à ce stade.</span></p>
+      </div>
+      <aside class="notes">
+        <p>À partir de ces constats, je conserve ma problématique initiale, centrée sur la hiérarchisation des risques et la priorisation des protections.</p>
+        <p>Je formule trois hypothèses portant respectivement sur l’intérêt d’une analyse globale de la chaîne, sur la complémentarité des protections et sur la recherche d’un compromis entre sécurité et contraintes opérationnelles.</p>
+        <p>Ces hypothèses devront être confrontées à des observations et à des expérimentations au semestre suivant.</p>
+      </aside>
+    </section>
+
+    <!-- 11 · Démarche envisagée S10 — 1:05 -->
+    <section class="slide" data-title="Démarche envisagée au S10" data-chapter="Positionnement" data-time="65">
+      <div class="content">
+        <p class="eyebrow reveal">DÉMARCHE SCIENTIFIQUE ENVISAGÉE · SEMESTRE 10</p>
+        <h2 class="reveal">De la modélisation <em>aux recommandations hiérarchisées</em></h2>
+        <ol class="plan reveal">
+          <li><span class="p-num">1</span><b>Modéliser</b><ul><li>Architecture CI/CD Docker de référence</li><li>Actifs et flux</li><li>Frontières de confiance</li></ul></li>
+          <li><span class="p-num">2</span><b>Évaluer</b><ul><li>Scénarios de risque</li><li>Gravité et vraisemblance</li><li>Critères de cotation explicités</li></ul></li>
+          <li><span class="p-num">3</span><b>Associer les protections</b><ul><li>Correspondance entre scénarios et mesures</li><li>Couverture attendue</li><li>Effort de mise en œuvre</li></ul></li>
+          <li class="p-exp"><span class="p-num">4</span><b>Expérimenter</b><ul><li>Projets de test dédiés</li><li>GitLab CI/CD et GitHub Actions</li><li>Pipeline de référence et variantes sécurisées</li><li>Observations reproductibles</li></ul></li>
+          <li><span class="p-num">5</span><b>Prioriser et recommander</b><ul><li>Comparaison du risque résiduel estimé</li><li>Comparaison des contraintes opérationnelles</li><li>Recommandations hiérarchisées</li></ul></li>
+        </ol>
+        <div class="indicators reveal">
+          <section class="ind ind-sec"><h3>Indicateurs envisagés · Sécurité</h3><ul><li>Couverture des scénarios</li><li>Privilèges résiduels</li><li>Exposition des secrets</li><li>Vérification de l’intégrité des artefacts</li></ul></section>
+          <section class="ind ind-use"><h3>Indicateurs envisagés · Praticité</h3><ul><li>Durée des pipelines</li><li>Effort de configuration</li><li>Complexité de maintenance</li><li>Interventions manuelles supplémentaires</li></ul></section>
+        </div>
+        <p class="status-line reveal"><span class="kind k-exp"><svg aria-hidden="true"><use href="#i-flask"/></svg>Envisagé · S10</span><span>Projets de test uniquement, sans secret réel ni infrastructure de production. Aucun résultat expérimental à ce stade.</span></p>
+      </div>
+      <aside class="notes">
+        <p>Au semestre 10, je souhaite d’abord modéliser une chaîne de référence et construire une méthode d’évaluation fondée sur les scénarios identifiés.</p>
+        <p>J’associerai ensuite à ces scénarios des protections techniques, puis j’évaluerai leur mise en œuvre sur des projets dédiés, idéalement sur GitLab et GitHub.</p>
+        <p>Je comparerai non seulement les bénéfices de sécurité observables, mais aussi les contraintes induites sur l’utilisation et la maintenance des pipelines. Cela doit permettre d’aboutir à des recommandations adaptées aux risques et aux besoins opérationnels.</p>
+      </aside>
+    </section>
+
+    <!-- 12 · Conclusion et perspectives — 0:20 -->
+    <section class="slide conclusion" data-title="Conclusion et perspectives" data-chapter="Conclusion" data-time="20">
+      <div class="content">
+        <p class="eyebrow reveal">CONCLUSION ET PERSPECTIVES</p>
+        <h2 class="reveal">Trois messages <em>à retenir</em></h2>
+        <ol class="takeaways reveal">
+          <li><span>1</span>Les chaînes CI/CD et les infrastructures Docker doivent être étudiées comme un système interconnecté.</li>
+          <li><span>2</span>La détection des vulnérabilités ne suffit pas à déterminer les priorités de protection.</li>
+          <li><span>3</span>Les protections doivent être sélectionnées selon les risques, leur complémentarité et les contraintes opérationnelles.</li>
+        </ol>
+        <div class="deliverable reveal"><span class="kind k-exp"><svg aria-hidden="true"><use href="#i-file"/></svg>Livrable attendu · S10</span><p>Un article scientifique accompagné de recommandations hiérarchisées et de configurations de référence reproductibles.</p></div>
+        <blockquote class="final reveal"><p>«&nbsp;Sécuriser efficacement un pipeline, ce n’est pas nécessairement multiplier les contrôles&nbsp;: <em>c’est choisir les protections adaptées aux risques identifiés.</em>&nbsp;»</p></blockquote>
+        <p class="thanks-line reveal">Merci pour votre attention.<span data-meta-optional="contact" hidden> · <span data-meta="contact"></span></span></p>
+      </div>
+      <aside class="notes">
+        <p>Pour conclure, mon travail vise à passer d’une accumulation de bonnes pratiques à une démarche argumentée de gestion des risques.</p>
+        <p>L’objectif du semestre prochain sera de proposer et d’évaluer des recommandations reproductibles conciliant sécurité et efficacité opérationnelle.</p>
+      </aside>
+    </section>
+
+    <!-- 13 · Références scientifiques — hors temps -->
+    <section class="slide biblio-slide" data-title="Références scientifiques" data-chapter="Références" data-time="0">
+      <div class="content">
+        <p class="eyebrow reveal">RÉFÉRENCES · HORS TEMPS DE PRÉSENTATION</p>
+        <h2 class="reveal">Références <em>scientifiques</em></h2>
+        <ol class="biblio reveal">
+          <li><span class="b-id">[3]</span><p>Koishybayev, I. et al. (2022). <i>Characterizing the Security of Github CI Workflows</i>. 31st USENIX Security Symposium, p.&nbsp;2747–2763.<a href="https://www.usenix.org/conference/usenixsecurity22/presentation/koishybayev" target="_blank" rel="noopener">usenix.org/conference/usenixsecurity22/presentation/koishybayev</a></p></li>
+          <li><span class="b-id">[4]</span><p>Pan, Z. et al. (2024). <i>Ambush from All Sides: Understanding Security Threats in Open-Source Software CI/CD Pipelines</i>. IEEE Transactions on Dependable and Secure Computing, 21(1), 403–418.<a href="https://doi.org/10.1109/TDSC.2023.3253572" target="_blank" rel="noopener">doi.org/10.1109/TDSC.2023.3253572</a></p></li>
+          <li><span class="b-id">[5]</span><p>Zmuda, R., Graves, R., Shepherd, M., &amp; Brookes, S. (2025). <i>SoK: Understanding CI/CD Security: A Comprehensive Review of Architecture, Attacks, and Defenses</i>. IEEE Secure Development Conference (SecDev), p.&nbsp;58–68.<a href="https://doi.org/10.1109/SecDev66745.2025.00017" target="_blank" rel="noopener">doi.org/10.1109/SecDev66745.2025.00017</a></p></li>
+          <li><span class="b-id">[7]</span><p>Wong, A. Y., Chekole, E. G., Ochoa, M., &amp; Zhou, J. (2023). <i>On the Security of Containers: Threat Modeling, Attack Analysis, and Mitigation Strategies</i>. Computers &amp; Security, 128, 103140.<a href="https://doi.org/10.1016/j.cose.2023.103140" target="_blank" rel="noopener">doi.org/10.1016/j.cose.2023.103140</a></p></li>
+          <li><span class="b-id">[8]</span><p>Mills, A., White, J., &amp; Legg, P. (2023). <i>Longitudinal Risk-Based Security Assessment of Docker Software Container Images</i>. Computers &amp; Security, 135, 103478.<a href="https://doi.org/10.1016/j.cose.2023.103478" target="_blank" rel="noopener">doi.org/10.1016/j.cose.2023.103478</a></p></li>
+          <li><span class="b-id">[10]</span><p>Torres-Arias, S. et al. (2019). <i>in-toto: Providing Farm-to-Table Guarantees for Bits and Bytes</i>. 28th USENIX Security Symposium, p.&nbsp;1393–1410.<a href="https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias" target="_blank" rel="noopener">usenix.org/conference/usenixsecurity19/presentation/torres-arias</a></p></li>
+        </ol>
+        <p class="corpus-note reveal"><b>[1] à [10]</b>&nbsp;: corpus initial · <b>[11]</b>&nbsp;: complément bibliographique · Numérotation commune aux deux slides de références.</p>
+      </div>
+      <aside class="notes">
+        <p>Hors temps de présentation&nbsp;: slide disponible pendant les échanges avec le jury.</p>
+      </aside>
+    </section>
+
+    <!-- 14 · Référentiels et guides — hors temps -->
+    <section class="slide biblio-slide" data-title="Référentiels et guides techniques" data-chapter="Références" data-time="0">
+      <div class="content">
+        <p class="eyebrow reveal">RÉFÉRENCES · HORS TEMPS DE PRÉSENTATION</p>
+        <h2 class="reveal">Référentiels et <em>guides techniques</em></h2>
+        <ol class="biblio reveal">
+          <li><span class="b-id">[1]</span><p>ANSSI. <i>La méthode EBIOS Risk Manager — Le guide</i>, version&nbsp;1.5.<a href="https://messervices.cyber.gouv.fr/guides/la-methode-ebios-risk-manager-le-guide" target="_blank" rel="noopener">messervices.cyber.gouv.fr/guides/la-methode-ebios-risk-manager-le-guide</a></p></li>
+          <li><span class="b-id">[2]</span><p>NIST. (2012). <i>Guide for Conducting Risk Assessments</i>. NIST SP 800-30 Rev.&nbsp;1.<a href="https://doi.org/10.6028/NIST.SP.800-30r1" target="_blank" rel="noopener">doi.org/10.6028/NIST.SP.800-30r1</a></p></li>
+          <li><span class="b-id">[6]</span><p>Souppaya, M., Morello, J., &amp; Scarfone, K. (2017). <i>Application Container Security Guide</i>. NIST SP 800-190.<a href="https://doi.org/10.6028/NIST.SP.800-190" target="_blank" rel="noopener">doi.org/10.6028/NIST.SP.800-190</a></p></li>
+          <li><span class="b-id">[9]</span><p>OWASP Foundation. <i>CI/CD Security Cheat Sheet</i>. OWASP Cheat Sheet Series.<a href="https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html</a></p></li>
+          <li class="b-extra"><span class="b-id">[11]</span><p>Chandramouli, R., Kautz, F., &amp; Torres-Arias, S. (2024). <i>Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines</i>. NIST SP 800-204D.<a href="https://doi.org/10.6028/NIST.SP.800-204D" target="_blank" rel="noopener">doi.org/10.6028/NIST.SP.800-204D</a></p></li>
+        </ol>
+        <p class="corpus-note reveal"><b>[1] à [10]</b>&nbsp;: corpus initial · <b>[11]</b>&nbsp;: complément bibliographique, ajouté au corpus initial.</p>
+      </div>
+      <aside class="notes">
+        <p>Hors temps de présentation&nbsp;: slide disponible pendant les échanges avec le jury.</p>
+      </aside>
+    </section>
+  </div>
+
+  <footer class="controls">
+    <div class="control-left"><button id="overview-button" class="icon-button" title="Sélecteur de slides (S)" aria-label="Ouvrir le sélecteur de slides"><svg><use href="#i-grid"/></svg></button><span id="chapter-name">Introduction</span></div>
+    <div class="control-middle"><span id="deck-info"></span><button id="sources-button" title="Sources et informations">Sources &amp; infos</button></div>
+    <div class="control-right"><button id="notes-button" class="icon-button" title="Fenêtre orateur (N)" aria-label="Ouvrir la fenêtre orateur avec les notes"><svg><use href="#i-notes"/></svg></button><button id="rehearsal-button" class="icon-button" title="Minutage de répétition (R)" aria-label="Afficher le minutage de répétition" aria-pressed="false"><svg><use href="#i-clock"/></svg></button><button id="fullscreen-button" class="icon-button" title="Plein écran (F)" aria-label="Activer le plein écran"><svg><use href="#i-expand"/></svg></button><span id="slide-counter" aria-live="polite" aria-atomic="true">01 / 14</span><button id="previous" class="nav-button" aria-label="Slide précédente"><svg><use href="#i-arrow"/></svg></button><button id="next" class="nav-button" aria-label="Slide suivante"><svg><use href="#i-arrow"/></svg></button></div>
+  </footer><div class="progress-track"><div id="progress"></div></div>
+  <div id="rehearsal" hidden><span id="rh-window"></span><span id="rh-elapsed"></span></div>
+  <span id="status-message" role="status"></span>
+</main>
+
+<dialog id="overview" aria-labelledby="overview-title"><div class="dialog-header"><div><p class="eyebrow">POS · CI/CD &amp; DOCKER</p><h2 id="overview-title">Choisir une slide</h2></div><button class="close-dialog" aria-label="Fermer le sélecteur">×</button></div><div id="overview-grid"></div><p class="dialog-tip">Flèches&nbsp;: naviguer · Début / Fin · S&nbsp;: sélecteur · F&nbsp;: plein écran · N&nbsp;: fenêtre orateur · R&nbsp;: minutage · Échap&nbsp;: fermer</p></dialog>
+
+<dialog id="sources" aria-labelledby="sources-title"><div class="dialog-header"><div><p class="eyebrow">POS · CI/CD &amp; DOCKER</p><h2 id="sources-title">Sources &amp; infos</h2></div><button class="close-dialog" aria-label="Fermer les sources">×</button></div><div class="sources-copy">
+  <h3>Code de lecture</h3>
+  <ul class="legend-list">
+    <li><span class="kind k-lit"><svg aria-hidden="true"><use href="#i-book"/></svg>Littérature</span>Résultat publié, toujours accompagné de sa référence numérotée.</li>
+    <li><span class="kind k-ana"><svg aria-hidden="true"><use href="#i-search"/></svg>Analyse</span>Analyse critique personnelle du corpus.</li>
+    <li><span class="kind k-hyp"><svg aria-hidden="true"><use href="#i-hyp"/></svg>Hypothèse</span>Hypothèse de recherche provisoire, non validée.</li>
+    <li><span class="kind k-exp"><svg aria-hidden="true"><use href="#i-flask"/></svg>Envisagé · S10</span>Expérimentation ou livrable prévu au semestre 10&nbsp;; aucun résultat à ce stade.</li>
+    <li><span class="kind k-ill"><svg aria-hidden="true"><use href="#i-route"/></svg>Illustration conceptuelle</span>Schéma explicatif, sans valeur de mesure.</li>
+  </ul>
+  <h3>Références</h3>
+  <p>Liste complète en <button class="text-link" data-go="13">slide 13</button> (publications scientifiques) et <button class="text-link" data-go="14">slide 14</button> (référentiels et guides). Les références [1] à [10] constituent le corpus initial&nbsp;; [11] est un complément bibliographique. Les chiffres cités sont repris des publications originales, avec leur population de référence.</p>
+  <h3>Images, logos et typographie</h3>
+  <p>Aucune image tierce ni logo de marque&nbsp;: GitHub, GitLab et Docker sont désignés en texte. Schémas et pictogrammes dessinés en SVG pour cette présentation. Barlow Condensed (The Barlow Project Authors) et DM Sans (The DM Sans Project Authors), licence SIL Open Font License 1.1, fichiers et licences dans <code>assets/fonts/</code>.</p>
+  <h3>Navigation</h3>
+  <p>Flèches, Espace ou molette pour avancer · Début / Fin · S&nbsp;: sélecteur · F&nbsp;: plein écran · N&nbsp;: fenêtre orateur (notes, minutage, slide suivante) · R&nbsp;: minutage de répétition, sans avance automatique · Ctrl+P&nbsp;: export PDF, une slide par page.</p>
+</div></dialog>
+<noscript><div class="noscript">Activez JavaScript pour naviguer dans le diaporama. Aucun serveur ni accès Internet n’est nécessaire.</div></noscript>
+</body>
+</html>
